@@ -1,0 +1,3 @@
+[submodule ".sync/sedona-db"]
+	path = .sync/sedona-db
+	url = https://github.com/apache/sedona-db.git

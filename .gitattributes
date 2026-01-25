@@ -1,0 +1,4 @@
+# Mark symlinks explicitly for cross-platform safety
+.claude/CLAUDE.md symlink
+.claude/skills symlink
+.gemini/skills symlink

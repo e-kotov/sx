@@ -1,0 +1,46 @@
+Package: sx
+Title: Scalable Spatial Data Analysis Using 'SedonaDB'
+Version: 0.0.0.9000
+Authors@R:
+    person("Egor", "Kotov", , "kotov.egor@gmail.com", role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0000-0001-6690-5345"))
+Description: Provides scalable spatial operations on vector and raster
+    data using 'Apache SedonaDB' ('DataFusion'-based spatial engine) as
+    backend.  Enables efficient processing of large spatial datasets
+    without loading all data into 'R' memory, leveraging 'DuckDB' and
+    'Arrow' for high-performance I/O.
+License: MIT + file LICENSE
+URL: https://github.com/e-kotov/sx, https://www.ekotov.pro/sx/
+BugReports: https://github.com/e-kotov/sx/issues
+Depends: 
+    R (>= 4.0)
+Imports:
+    cli,
+    DBI,
+    duckdb,
+    geoarrow,
+    glue,
+    jsonlite,
+    lifecycle,
+    nanoarrow,
+    rlang,
+    sedonadb,
+    sf,
+    terra,
+    tibble,
+    withr,
+    wk
+Suggests: 
+    areal,
+    arrow,
+    dbplyr,
+    dplyr,
+    pkgdown,
+    testthat (>= 3.0.0),
+    uuid,
+    yaml
+Additional_repositories: https://community.r-multiverse.org
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
