@@ -35,6 +35,11 @@ navbar:
 home:
   title: 'sx'
   description: 'sx: Scalable Spatial Data Analysis'
+  # exclude:
+  #   - AGENTS.md
+
+search:
+  exclude: ['AGENTS.html']
 
 reference:
   - title: Computations and Views
