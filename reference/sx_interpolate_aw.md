@@ -188,24 +188,6 @@ result_ext <- sx_interpolate_aw(
   weight = "total",
   output = "sf"
 )
-#> DEBUG: Final Query:
-#> WITH
-#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_752bb8cf_8f9c_4f44_8f5b_bfcc2ef6abd9 v),
-#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_71e014e7_19ac_487d_990a_758f2a8b5c69 v),
-#> overlap_calc AS (
-#>   SELECT
-#>     s."sid" AS sid,
-#>     t."tid" AS tid,
-#>     COALESCE(ST_Area(ST_Intersection(s."geom", t."geom")), 0) AS overlap_area
-#>   FROM source_geom s
-#>   INNER JOIN target_geom t ON ST_Intersects(s."geom", t."geom")
-#> ), denom_extensive AS (
-#> SELECT "sid" as sid, ST_Area("geom") as total_area_sid FROM source_geom), aggregated_values AS (
-#> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR74"
-#>   FROM overlap_calc o
-#>   JOIN sx_view_752bb8cf_8f9c_4f44_8f5b_bfcc2ef6abd9 src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid
-#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_71e014e7_19ac_487d_990a_758f2a8b5c69 t LEFT JOIN aggregated_values av ON t."tid" = av.tid
-#> DEBUG: Source View (sx_view_752bb8cf_8f9c_4f44_8f5b_bfcc2ef6abd9) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
 
 # Check mass preservation (should be ~1.0)
 sum(result_ext$BIR74, na.rm = TRUE) / sum(nc$BIR74)
@@ -218,24 +200,6 @@ result_int <- sx_interpolate_aw(
   intensive = "BIR74",
   output = "sf"
 )
-#> DEBUG: Final Query:
-#> WITH
-#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_11063e9a_32aa_48e6_b5b3_1c2d3cee09f4 v),
-#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_28791180_ca43_460c_bcda_584a8a92243b v),
-#> overlap_calc AS (
-#>   SELECT
-#>     s."sid" AS sid,
-#>     t."tid" AS tid,
-#>     COALESCE(ST_Area(ST_Intersection(s."geom", t."geom")), 0) AS overlap_area
-#>   FROM source_geom s
-#>   INNER JOIN target_geom t ON ST_Intersects(s."geom", t."geom")
-#> ), denom_intensive AS (
-#>       SELECT tid, SUM(overlap_area) as total_area_tid FROM overlap_calc GROUP BY tid), aggregated_values AS (
-#> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(deni.total_area_tid, 0) ) AS "BIR74"
-#>   FROM overlap_calc o
-#>   JOIN sx_view_11063e9a_32aa_48e6_b5b3_1c2d3cee09f4 src ON o.sid = src."sid" LEFT JOIN denom_intensive deni ON o.tid = deni.tid
-#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_28791180_ca43_460c_bcda_584a8a92243b t LEFT JOIN aggregated_values av ON t."tid" = av.tid
-#> DEBUG: Source View (sx_view_11063e9a_32aa_48e6_b5b3_1c2d3cee09f4) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
 
 # -------------------------------------------------------------------
 # Example 2: Using sedonadb_dataframe (lazy evaluation)
@@ -247,24 +211,6 @@ lazy_result <- sx_interpolate_aw(
   extensive = c("BIR74", "BIR79"),
   output = "sedonadb_dataframe"
 )
-#> DEBUG: Final Query:
-#> WITH
-#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_2ea4e18e_1a06_49d3_a587_e78089f3d603 v),
-#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_ad4529e4_6058_4ccd_98eb_23a73edeb800 v),
-#> overlap_calc AS (
-#>   SELECT
-#>     s."sid" AS sid,
-#>     t."tid" AS tid,
-#>     COALESCE(ST_Area(ST_Intersection(s."geom", t."geom")), 0) AS overlap_area
-#>   FROM source_geom s
-#>   INNER JOIN target_geom t ON ST_Intersects(s."geom", t."geom")
-#> ), denom_extensive AS (
-#>         SELECT sid, SUM(overlap_area) as total_area_sid FROM overlap_calc GROUP BY sid), aggregated_values AS (
-#> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR74", SUM( (src."BIR79" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR79"
-#>   FROM overlap_calc o
-#>   JOIN sx_view_2ea4e18e_1a06_49d3_a587_e78089f3d603 src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid
-#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_ad4529e4_6058_4ccd_98eb_23a73edeb800 t LEFT JOIN aggregated_values av ON t."tid" = av.tid
-#> DEBUG: Source View (sx_view_2ea4e18e_1a06_49d3_a587_e78089f3d603) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
 
 # Materialize when ready
 final_sf <- sx_collect(lazy_result)
@@ -283,24 +229,6 @@ result_from_views <- sx_interpolate_aw(
   extensive = "BIR74",
   output = "sf"
 )
-#> DEBUG: Final Query:
-#> WITH
-#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM nc_counties v),
-#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM target_grid v),
-#> overlap_calc AS (
-#>   SELECT
-#>     s."sid" AS sid,
-#>     t."tid" AS tid,
-#>     COALESCE(ST_Area(ST_Intersection(s."geom", t."geom")), 0) AS overlap_area
-#>   FROM source_geom s
-#>   INNER JOIN target_geom t ON ST_Intersects(s."geom", t."geom")
-#> ), denom_extensive AS (
-#>         SELECT sid, SUM(overlap_area) as total_area_sid FROM overlap_calc GROUP BY sid), aggregated_values AS (
-#> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR74"
-#>   FROM overlap_calc o
-#>   JOIN nc_counties src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid
-#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM target_grid t LEFT JOIN aggregated_values av ON t."tid" = av.tid
-#> DEBUG: Source View (nc_counties) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
 
 # Quick visualization
 plot(result_ext["BIR74"], main = "Interpolated Births (1974)", border = NA)
@@ -311,23 +239,5 @@ plot(result_ext["BIR74"], main = "Interpolated Births (1974)", border = NA)
 # -------------------------------------------------------------------
 # Export as geoarrow for zero-copy Parquet writing
 geo_result <- sx_interpolate_aw(grid, nc, "tid", "sid", extensive = "BIR74", output = "geoarrow")
-#> DEBUG: Final Query:
-#> WITH
-#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_3e70312d_0a26_4450_85e4_e521c80db2f2 v),
-#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_d5521f3a_74a5_449c_b17f_a80f1f96f02f v),
-#> overlap_calc AS (
-#>   SELECT
-#>     s."sid" AS sid,
-#>     t."tid" AS tid,
-#>     COALESCE(ST_Area(ST_Intersection(s."geom", t."geom")), 0) AS overlap_area
-#>   FROM source_geom s
-#>   INNER JOIN target_geom t ON ST_Intersects(s."geom", t."geom")
-#> ), denom_extensive AS (
-#>         SELECT sid, SUM(overlap_area) as total_area_sid FROM overlap_calc GROUP BY sid), aggregated_values AS (
-#> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR74"
-#>   FROM overlap_calc o
-#>   JOIN sx_view_3e70312d_0a26_4450_85e4_e521c80db2f2 src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid
-#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_d5521f3a_74a5_449c_b17f_a80f1f96f02f t LEFT JOIN aggregated_values av ON t."tid" = av.tid
-#> DEBUG: Source View (sx_view_3e70312d_0a26_4450_85e4_e521c80db2f2) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
 # }
 ```
