@@ -135,7 +135,6 @@ You can install the development version of
 [GitHub](https://github.com/e-kotov/sx) with:
 
 ``` r
-
 # install.packages("pak")
 pak::pak("e-kotov/sx")
 ```
@@ -147,7 +146,6 @@ interpolation using `sx`, mirroring the common `sf` workflow but backed
 by SedonaDB.
 
 ``` r
-
 library(sx)
 library(sf)
 library(dplyr)

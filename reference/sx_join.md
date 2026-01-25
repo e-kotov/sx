@@ -141,6 +141,7 @@ nc <- st_read(system.file("shape/nc.shp", package = "sf"), quiet = TRUE)
 # Create points to join against counties
 set.seed(42)
 pts <- st_sample(st_union(nc), 50) |> st_as_sf()
+#> Warning: coordinate ranges not computed along great circles; install package lwgeom to get rid of this warning
 pts$point_id <- seq_len(nrow(pts))
 
 # -------------------------------------------------------------------

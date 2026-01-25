@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/e-kotov/sx/blob/HEAD/inst/CITATION)
+[`inst/CITATION`](https://github.com/e-kotov/sx/blob/main/inst/CITATION)
 
 Kotov E (2026). *sx: Scalable Spatial Data Analysis Using SedonaDB*.
 <https://github.com/e-kotov/sx>.
