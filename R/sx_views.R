@@ -37,6 +37,10 @@ sx_as_view <- function(x, name = NULL, overwrite = TRUE, verbosity = NULL) {
   res <- sedonadb::sd_view(name)
   attr(res, "sx_crs") <- attr(df, "sx_crs")
   attr(res, "geom_column") <- attr(df, "geom_column")
+
+  # Subclass to ensure our dim() and other methods win dispatch wars in check/installed env
+  class(res) <- c("sx_dataframe", class(res))
+
   invisible(res)
 }
 

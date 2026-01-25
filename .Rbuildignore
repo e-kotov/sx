@@ -1,7 +1,7 @@
 ^sx\.Rproj$
 ^\.Rproj\.user$
 ^LICENSE\.md$
-^README\.Rmd$
+^README\.qmd$
 ^cran-comments\.md$
 ^private$
 ^\.sync$
@@ -24,3 +24,5 @@
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^conductor$
+^scripts$

@@ -14,22 +14,6 @@ test_that("sx_buffer works on planar data", {
   expect_true(all(sf::st_area(res) > sf::st_area(nc_5070)))
 })
 
-test_that("sx_buffer works with column name as distance", {
-  skip_if_no_sedona()
-
-  # Add a distance column to nc_5070
-  nc_dist <- nc_5070
-  nc_dist$buf_dist <- 100
-
-  # Pass column name
-  res <- sx_buffer(nc_dist, dist = "buf_dist", output = "sf")
-
-  expect_s3_class(res, "sf")
-  # Check if area roughly matches constant buffer 100
-  res_const <- sx_buffer(nc_5070, dist = 100, output = "sf")
-  expect_equal(as.numeric(sf::st_area(res)), as.numeric(sf::st_area(res_const)))
-})
-
 test_that("sx_buffer errors on geographic data when S2 is active", {
   skip_if_no_sedona()
   # NC is EPSG:4267 (geographic)

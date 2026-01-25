@@ -2,15 +2,19 @@ test_that("sx_handle_output respects explicit argument", {
   # Mock lazy df
   df <- structure(list(df = list(), ctx = list()), class = "sedonadb_dataframe")
 
-  # output="sedonadb_dataframe" returns same object
-  expect_identical(sx_handle_output(df, "sedonadb_dataframe"), df)
+  # output="sedonadb_dataframe" returns same object with sx_dataframe subclass
+  res <- sx_handle_output(df, "sedonadb_dataframe")
+  expect_s3_class(res, "sx_dataframe")
+  expect_s3_class(res, "sedonadb_dataframe")
 })
 
 test_that("sx_handle_output respects global option", {
   df <- structure(list(df = list(), ctx = list()), class = "sedonadb_dataframe")
 
   withr::with_options(list(sx.output_type = "sedonadb_dataframe"), {
-    expect_identical(sx_handle_output(df, NULL), df)
+    res <- sx_handle_output(df, NULL)
+    expect_s3_class(res, "sx_dataframe")
+    expect_s3_class(res, "sedonadb_dataframe")
   })
 })
 

@@ -42,7 +42,7 @@ test_that("sx_options(memory_limit_gb) enforcements works empirically", {
   sx_options(memory_limit_gb = 0.05, verbosity = "quiet")
 
   # Setup DuckDB
-  con <- sx:::duckdb_tmp_conn()
+  con <- duckdb_tmp_conn()
 
   # Create a table with many rows to use memory
   # 100k rows should be enough to exceed 50MB in sort (if poorly optimized) or at least stress it

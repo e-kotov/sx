@@ -28,8 +28,8 @@ Imports:
     rlang,
     sedonadb,
     sf,
-    terra,
     tibble,
+    tidyselect,
     withr,
     wk
 Suggests: 

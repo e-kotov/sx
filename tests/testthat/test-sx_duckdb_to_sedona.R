@@ -4,7 +4,7 @@ test_that("sx_duckdb_to_sedona works with dbplyr tbl objects", {
   skip_if_no_sedona()
 
   # Setup DuckDB
-  con <- sx:::duckdb_tmp_conn()
+  con <- duckdb_tmp_conn()
   DBI::dbExecute(con, "CREATE TABLE points (id INTEGER, geom GEOMETRY)")
   DBI::dbExecute(con, "INSERT INTO points VALUES (1, ST_Point(0,0))")
   DBI::dbExecute(con, "INSERT INTO points VALUES (2, ST_Point(1,1))")
@@ -29,7 +29,7 @@ test_that("sx_duckdb_to_sedona works with table names + explicit connection", {
   skip_if_not_installed("duckdb")
   skip_if_no_sedona()
 
-  con <- sx:::duckdb_tmp_conn()
+  con <- duckdb_tmp_conn()
   DBI::dbExecute(con, "CREATE TABLE my_data (val INTEGER, geom GEOMETRY)")
   DBI::dbExecute(con, "INSERT INTO my_data VALUES (99, ST_Point(10,10))")
 
@@ -45,7 +45,7 @@ test_that("sx_duckdb_to_sedona registers named views", {
   skip_if_not_installed("duckdb")
   skip_if_no_sedona()
 
-  con <- sx:::duckdb_tmp_conn()
+  con <- duckdb_tmp_conn()
   DBI::dbExecute(con, "CREATE TABLE view_test (id INTEGER, geom GEOMETRY)")
   DBI::dbExecute(con, "INSERT INTO view_test VALUES (1, ST_Point(0,0))")
 
@@ -62,7 +62,7 @@ test_that("sx_duckdb_to_sedona handles implicit WKB conversion", {
   skip_if_not_installed("duckdb")
   skip_if_no_sedona()
 
-  con <- sx:::duckdb_tmp_conn()
+  con <- duckdb_tmp_conn()
   DBI::dbExecute(con, "CREATE TABLE wkb_test (id INTEGER, geom GEOMETRY)")
   DBI::dbExecute(con, "INSERT INTO wkb_test VALUES (1, ST_Point(0.5, 0.5))")
 
@@ -84,7 +84,7 @@ test_that("sx_duckdb_to_sedona ingests setup.R data (nc_5070)", {
     skip("nc_5070 data verified in setup.R is not available")
   }
 
-  con <- sx:::duckdb_tmp_conn()
+  con <- duckdb_tmp_conn()
   # Write nc_5070 to DuckDB
   # Note: sf::st_write to DuckDB can be brittle with the GEOMETRY type
   # so we write as WKB and then cast manually.

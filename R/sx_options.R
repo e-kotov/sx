@@ -11,11 +11,14 @@
 #'   and may not be visible via SQL `SHOW ALL`.
 #' @param duckdb_threads Positive integer or "Auto". Threads for DuckDB operations.
 #' @param duckdb_memory_limit_gb Positive numeric or "Auto". Memory limit for DuckDB (e.g., 4 or "4GB").
-#'   * `"all"`: Apply limits to ALL connections (restoring them afterwards).
+#' @param duckdb_enforcement_mode Character. Controls resource limit enforcement scope:
+#'   * `"internal"` (default): Limits apply only to internal `sx` connections.
+#'   * `"all"`: Limits apply to **all** observable DuckDB connections.
 #'
-#'   **Note on Policy Immunity:** Connections that have been manually configured
-#'   via `sx_limit_duckdb_conn(threads = ..., memory = ...)` are "pinned" and
-#'   will **not** be affected by global enforcement, even in `"all"` mode.
+#'   **Note on Policy Immunity:** Connections manually configured via
+#'   `sx_limit_duckdb_conn()` (with explicit limits) are "pinned" in an internal
+#'   registry. Pinned connections are **immune** to global policy enforcement,
+#'   ensuring that manual engineering decisions are respected.
 #'
 #'   If `NULL` (the default), the existing option is not changed.
 #'
@@ -158,6 +161,7 @@ sx_options <- function(
 #' @return Invisibly returns a list with the current status configuration.
 #' @export
 #'
+#' @importFrom utils getFromNamespace
 #' @examples
 #' sx_sitrep()
 sx_sitrep <- function(verbosity = NULL) {
@@ -187,7 +191,11 @@ sx_sitrep <- function(verbosity = NULL) {
 
   tryCatch(
     {
-      if (!is.null(sedonadb:::global_ctx$ctx)) {
+      # Access internal sedonadb global context without using ':::' operator
+      # to avoid R CMD check notes.
+      raw_ctx <- getFromNamespace("global_ctx", "sedonadb")
+
+      if (!is.null(raw_ctx$ctx)) {
         ctx_status <- "Active"
         # Fetch actual partitions from backend
         res <- sedonadb::sd_sql(

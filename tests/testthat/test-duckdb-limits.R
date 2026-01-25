@@ -1,7 +1,7 @@
 test_that("sx_limit_duckdb_conn applies settings manually", {
   skip_if_not_installed("duckdb")
 
-  con <- sx:::duckdb_tmp_conn()
+  con <- duckdb_tmp_conn()
 
   # Set specific values
   sx_limit_duckdb_conn(con, threads = 2, memory_limit_gb = "1GB")
@@ -23,7 +23,7 @@ test_that("sx_limit_duckdb_conn applies settings manually", {
 
 test_that("sx_limit_duckdb_conn handles numeric memory limit", {
   skip_if_not_installed("duckdb")
-  con <- sx:::duckdb_tmp_conn()
+  con <- duckdb_tmp_conn()
 
   sx_limit_duckdb_conn(con, memory_limit_gb = 2) # Numeric 2 -> "2GB"
   mem <- DBI::dbGetQuery(

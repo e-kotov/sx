@@ -5,7 +5,7 @@ test_that("DuckDB limits are enforced on user connection when mode='all'", {
 
   # 1. Setup User Connection with baseline
   # simulate user conn
-  con <- sx:::duckdb_tmp_conn()
+  con <- duckdb_tmp_conn()
   DBI::dbExecute(con, "SET threads = 1")
 
   # Verify baseline
@@ -44,7 +44,7 @@ test_that("DuckDB limits are NOT enforced on user connection when mode='internal
   skip_if_not_installed("dbplyr")
   skip_if_no_sedona()
 
-  con <- sx:::duckdb_tmp_conn()
+  con <- duckdb_tmp_conn()
   DBI::dbExecute(con, "SET threads = 1")
 
   # Configure sx to use "internal" mode (default) and 2 threads

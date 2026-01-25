@@ -42,14 +42,18 @@ and may not be visible via SQL \verb{SHOW ALL}.}
 
 \item{duckdb_threads}{Positive integer or "Auto". Threads for DuckDB operations.}
 
-\item{duckdb_memory_limit_gb}{Positive numeric or "Auto". Memory limit for DuckDB (e.g., 4 or "4GB").
+\item{duckdb_memory_limit_gb}{Positive numeric or "Auto". Memory limit for DuckDB (e.g., 4 or "4GB").}
+
+\item{duckdb_enforcement_mode}{Character. Controls resource limit enforcement scope:
 \itemize{
-\item \code{"all"}: Apply limits to ALL connections (restoring them afterwards).
+\item \code{"internal"} (default): Limits apply only to internal \code{sx} connections.
+\item \code{"all"}: Limits apply to \strong{all} observable DuckDB connections.
 }
 
-\strong{Note on Policy Immunity:} Connections that have been manually configured
-via \code{sx_limit_duckdb_conn(threads = ..., memory = ...)} are "pinned" and
-will \strong{not} be affected by global enforcement, even in \code{"all"} mode.
+\strong{Note on Policy Immunity:} Connections manually configured via
+\code{sx_limit_duckdb_conn()} (with explicit limits) are "pinned" in an internal
+registry. Pinned connections are \strong{immune} to global policy enforcement,
+ensuring that manual engineering decisions are respected.
 
 If \code{NULL} (the default), the existing option is not changed.}
 }

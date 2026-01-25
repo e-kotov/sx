@@ -4,7 +4,8 @@
 #' Compute a buffer around this geometry.
 #'
 #' @param x Input object (sf, sedonadb_dataframe, or character view name).
-#' @param dist Numeric. Buffer distance.
+#' @param dist A single numeric value representing the buffer distance.
+#'   Note: SedonaDB currently does not support column-based distances for buffering.
 #' @param output `r sx_docs("output")`
 #' @param view_name `r sx_docs("view_name")`
 #' @param verbosity `r sx_docs("verbosity")`
@@ -85,15 +86,12 @@ sx_buffer <- function(
 
   x_geom <- get_geom_column(x_view)
 
-  # Handle dist argument
+  # Handle dist argument - SedonaDB only supports scalar numeric values
   if (is.numeric(dist) && length(dist) == 1L) {
     dist_val <- sprintf("%f", dist)
-  } else if (is.character(dist) && length(dist) == 1L) {
-    # Assume column name, quote and prefix with alias
-    dist_val <- glue::glue('v1."{dist}"')
   } else {
     cli::cli_abort(
-      "{.arg dist} must be a single numeric value or a column name (character)."
+      "{.arg dist} must be a single numeric value."
     )
   }
 

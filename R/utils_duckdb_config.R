@@ -60,11 +60,11 @@ sx_limit_duckdb_conn <- function(conn, threads = NULL, memory_limit_gb = NULL) {
   # This uses the underlying handle address to ensure it works even without re-assignment.
   ptr_addr <- format(conn@conn_ref)
   if (is_pinning) {
-    assign(ptr_addr, TRUE, envir = sx:::.sx_pinned_conns)
+    assign(ptr_addr, TRUE, envir = .sx_pinned_conns)
   } else {
     # If called with defaults, remove from registry to allow policy enforcement
-    if (exists(ptr_addr, envir = sx:::.sx_pinned_conns)) {
-      rm(list = ptr_addr, envir = sx:::.sx_pinned_conns)
+    if (exists(ptr_addr, envir = .sx_pinned_conns)) {
+      rm(list = ptr_addr, envir = .sx_pinned_conns)
     }
   }
 
@@ -101,7 +101,7 @@ sx_enforce_duckdb_limits <- function(conn, is_internal = FALSE) {
   # Respect manually configured connections (Intent-Based Pinning)
   # We check the internal registry using the connection's pointer address
   ptr_addr <- format(conn@conn_ref)
-  if (exists(ptr_addr, envir = sx:::.sx_pinned_conns)) {
+  if (exists(ptr_addr, envir = .sx_pinned_conns)) {
     sx_debug(
       "Connection is pinned with custom limits; skipping policy enforcement."
     )

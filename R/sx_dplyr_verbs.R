@@ -1,6 +1,7 @@
 #' @importFrom dplyr filter mutate arrange rename distinct select collect pull
 #' @importFrom dbplyr translate_sql simulate_dbi
 #' @importFrom tidyselect eval_select vars_pull
+#' @importFrom utils head
 NULL
 
 #' Dplyr verbs for SedonaDB
@@ -136,7 +137,7 @@ rename.sedonadb_dataframe <- function(.data, ...) {
   exprs <- rlang::enquos(...)
 
   new_names <- names(exprs)
-  old_names <- purrr::map_chr(exprs, rlang::as_name)
+  old_names <- map_chr(exprs, rlang::as_name)
 
   # Build SELECT list, quoting everything to handle case sensitivity/special chars
   select_list <- paste0('"', schema, '"')

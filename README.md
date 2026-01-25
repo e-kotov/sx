@@ -123,8 +123,7 @@ You can install the development version of `{sx}` from
 [GitHub](https://github.com/e-kotov/sx) with:
 
 ``` r
-# install.packages("pak")
-pak::pak("e-kotov/sx")
+install.packages('sx', repos = c('https://e-kotov.r-universe.dev', 'https://apache.r-universe.dev', 'https://cloud.r-project.org'))
 ```
 
 ## Example

@@ -17,7 +17,8 @@ sx_buffer(
 \arguments{
 \item{x}{Input object (sf, sedonadb_dataframe, or character view name).}
 
-\item{dist}{Numeric. Buffer distance.}
+\item{dist}{A single numeric value representing the buffer distance.
+Note: SedonaDB currently does not support column-based distances for buffering.}
 
 \item{output}{Character or NULL. Output type: \code{sedonadb_dataframe} (default), \code{sf}, \code{tibble}, \code{geoarrow}, or \code{raw}.
 If NULL, uses \code{getOption("sx.output_type", "sedonadb_dataframe")}.

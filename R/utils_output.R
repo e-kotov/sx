@@ -15,6 +15,10 @@ sx_handle_output <- function(df, output = NULL, view_name = NULL) {
   }
 
   if (output_type == "sedonadb_dataframe") {
+    # Ensure our subclass is applied so methods like dim() always work
+    if (!inherits(df, "sx_dataframe")) {
+      class(df) <- c("sx_dataframe", class(df))
+    }
     return(df)
   } else if (output_type == "sf") {
     return(sx_collect(df))
@@ -152,21 +156,34 @@ st_as_sf.sedonadb_dataframe <- function(x, ...) {
 }
 
 #' @export
-#' @method dim sedonadb_dataframe
-dim.sedonadb_dataframe <- function(x) {
-  # User requested nrow() to work, which requires eager evaluation of count.
-  # We use sd_count() which is the exported function for this.
-  rows <- tryCatch(sedonadb::sd_count(x), error = function(e) NA_integer_)
-
-  # Get column count from schema (lazy)
-  schema_df <- tryCatch(
-    sedonadb::sd_collect(head(x, 0)),
-    error = function(e) NULL
+#' @method dim sx_dataframe
+dim.sx_dataframe <- function(x) {
+  # We use the internal count as primary because we want nrow() to be eager,
+  # unlike sedonadb's native dim.sedonadb_dataframe which returns NA for rows.
+  rows <- tryCatch(
+    as.integer(x$df$count()),
+    error = function(e) {
+      # Fallback to the public API if internal fails
+      tryCatch(as.integer(sedonadb::sd_count(x)), error = function(e2) {
+        NA_integer_
+      })
+    }
   )
 
-  cols <- if (is.null(schema_df)) NA_integer_ else length(names(schema_df))
+  # Get column count from schema (lazy)
+  schema_df <- sedonadb::sd_collect(utils::head(x, 0))
+  cols <- length(names(schema_df))
 
   c(rows, cols)
+}
+
+#' @export
+#' @method dim sedonadb_dataframe
+dim.sedonadb_dataframe <- function(x) {
+  # Forward to the sx version. This ensures that even if the 'sx_dataframe'
+  # subclass is stripped (which R often does), we still get the eager count
+  # in interactive sessions.
+  dim.sx_dataframe(x)
 }
 
 #' @export

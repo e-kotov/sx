@@ -270,7 +270,7 @@ finalize_sedonadb_geometry <- function(sdf, metadata) {
 
   # Only proceed if we found a likely geometry column
   if (!is.null(active_geom_col)) {
-    tmp_view <- paste0("sx_tmp_", substr(uuid::UUIDgenerate(), 1, 8))
+    tmp_view <- sx_temp_view_name()
     sedonadb::sd_to_view(sdf, tmp_view)
     on.exit(sedonadb::sd_drop_view(tmp_view), add = TRUE, after = FALSE)
 
