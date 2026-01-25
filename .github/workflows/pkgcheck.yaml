@@ -1,17 +1,15 @@
 name: pkgcheck
 
-# This will cancel running jobs once a new run is triggered
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref }}
   cancel-in-progress: true
 
 on:
-  # Manually trigger the Action under Actions/pkgcheck
   workflow_dispatch:
-  # Run on every push to main
   push:
     branches:
       - main
+  pull_request: # Recommended to run on PRs too
 
 jobs:
   pkgcheck:
@@ -19,8 +17,12 @@ jobs:
     permissions:
       issues: write
     steps:
-      - name: Install system dependencies
+      - uses: actions/checkout@v4
+
+      # --- Inject repo for sedonadb ---
+      - name: Configure Repositories (.Rprofile)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libgeos-dev libproj-dev libgdal-dev
+          echo 'options(repos = c(apache = "https://apache.r-universe.dev", CRAN = "https://cloud.r-project.org"))' >> .Rprofile
+        shell: bash
+
       - uses: ropensci-review-tools/pkgcheck-action@main
