@@ -45,27 +45,59 @@ jobs:
 
       - uses: r-lib/actions/setup-pandoc@v2
 
+      # 1. Install Rust (Copied from upstream sedonadb)
+      # This allows us to build from source if the binary is broken
+      - name: Use stable Rust (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          rustup toolchain install stable --no-self-update
+          rustup default stable
+
+      - name: Use stable Rust (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          # CRITICAL: R on Windows requires the GNU toolchain, not MSVC
+          rustup toolchain install stable-x86_64-pc-windows-gnu --no-self-update
+          rustup default stable-x86_64-pc-windows-gnu
+
+      # 2. Setup R
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
           use-public-rspm: true
+          # We still keep this. If the binary works, great. If not, we now have Rust to compile it.
           extra-repositories: https://apache.r-universe.dev
 
+      # 3. System Dependencies (Mac)
+      # Upstream uses 'brew install geos', but sx needs proj/gdal too
+      - name: Install system dependencies (MacOS)
+        if: runner.os == 'macos'
+        run: brew install geos proj gdal
+
+      # 4. System Dependencies (Linux)
       - name: Install system dependencies (Linux)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y libgeos-dev libproj-dev libgdal-dev
 
-      - name: Install system dependencies (MacOS)
-        if: runner.os == 'macos'
-        run: brew install geos proj
-
+      # 5. Install R Packages
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::rcmdcheck
           needs: check
+
+      # 6. Windows Runtime Fix
+      # Even if we build from source, we might need to tell Windows where sf's DLLs are
+      # so that sedonadb can link to them at runtime.
+      - name: Add sf DLLs to PATH (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          $sfPath = Rscript -e "cat(file.path(system.file('libs', 'x64', package = 'sf')))"
+          echo "Adding sf library path to GITHUB_PATH: $sfPath"
+          echo "$sfPath" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+        shell: powershell
 
       - uses: r-lib/actions/check-r-package@v2
         with:
