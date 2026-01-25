@@ -1,0 +1,117 @@
+# =========================================================================
+# sx Package Documentation Templates
+# These templates use Roxygen Markdown syntax.
+# No need for double escaping backslashes or \code{} tags.
+# =========================================================================
+
+# --- Spatial Input Types (support role customization via 'role' argument) ---
+
+x:
+  base: "A `sedonadb_dataframe`, `sf` object, or view name (character) in SedonaDB"
+  default_role: "representing the primary spatial features"
+
+"y":
+  base: "A `sedonadb_dataframe`, `sf` object, or view name (character) in SedonaDB"
+  default_role: "representing the secondary spatial features"
+
+target:
+  base: "A `sedonadb_dataframe`, `sf` object, or view name (character) in SedonaDB"
+  default_role: "representing destination geometries"
+
+source:
+  base: "A `sedonadb_dataframe`, `sf` object, or view name (character) in SedonaDB"
+  default_role: "representing source data to process"
+
+data:
+  base: "A `sedonadb_dataframe`, `sf` object, or view name (character) in SedonaDB. Can also be a character string specifying the input file path for reading operations."
+  default_role: "to process"
+
+path:
+  base: "Character string. Path to the file (local, HTTP, or S3)."
+  default_role: "to read or write"
+
+# --- Static Templates ---
+
+output: |
+  Character or NULL. Output type: `sedonadb_dataframe` (default), `sf`, `tibble`, `geoarrow`, or `raw`.
+  If NULL, uses `getOption("sx.output_type", "sedonadb_dataframe")`.
+
+  Output types:
+  * `sedonadb_dataframe`: Lazy data frame (no collection).
+  * `sf`: Materialized sf object.
+  * `tibble`: Tibble without geometry.
+  * `geoarrow`: Tibble with `geoarrow_vctr` geometry (Arrow-native).
+  * `raw`: Tibble with geometry as raw WKB bytes (for database import).
+
+output_type: |
+  Character string. Controls the default return type for spatial operations.
+  Must be one of:
+  * `sedonadb_dataframe` (default): Lazy data frame (no collection).
+  * `sf`: Materialized sf object.
+  * `tibble`: Tibble without geometry.
+  * `geoarrow`: Tibble with `geoarrow_vctr` geometry (Arrow-native).
+  * `raw`: Tibble with geometry as raw WKB bytes (for database import).
+
+  If `NULL` (the default), the existing option is not changed.
+
+verbosity: |
+  Character or NULL. Controls message output for this function call.
+  
+  * `"quiet"`: Suppress all informational messages.
+  * `"info"`: Show standard progress and status messages.
+  * `"debug"`: Show additional diagnostic messages for troubleshooting.
+  
+  If NULL (the default), uses the global `sx.verbosity` option.
+  See [sx_options()] for persistent configuration.
+
+predicate: |
+  Character. Spatial predicate to use. One of: `intersects` (default), `contains`, `within`,
+  `touches`, `crosses`, `overlaps`, `covers`, `covered_by`, `disjoint`,
+  `equals`, `contains_properly`, or `dwithin`.
+
+distance: |
+  Numeric (optional). Distance threshold for the `dwithin` predicate.
+  Required when `predicate = "dwithin"`.
+
+left: |
+  Logical. If `TRUE` (default), performs a left join returning all features from `x`
+  with `NA` values for non-matching `y` attributes. If `FALSE`, performs an inner join
+  returning only features from `x` that match `y`. Matches `sf::st_join` behavior.
+
+largest: |
+  Logical. If `TRUE`, returns only the `y` feature with the largest overlap for each `x` feature.
+  If `FALSE` (default), returns all matching `y` features. Overlap is measured by area for polygons,
+  length for lines, and treated as equal (1.0) for points. Matches `sf::st_join` behavior.
+
+overwrite: |
+  Logical. If `TRUE`, overwrites any existing view with the same name.
+  Default is `FALSE`.
+
+force: |
+  Logical. If `TRUE`, bypasses the row count safety check when collecting data via `[sx_collect()]`.
+  Use with caution on large datasets.
+
+use_s2: |
+  Logical or NULL. Controls spherical geometry (S2) for this operation.
+  
+  * `TRUE`: Use S2 spherical geometry (accurate for geographic coordinates).
+  * `FALSE`: Use planar geometry (faster, appropriate for projected CRS).
+  * `NULL` (default): Uses the global `sx_use_s2()` setting.
+
+view_name: |
+  Character (optional). Name to register the result as a persistent view in the active backend.
+  If NULL (default), returns the result directly without creating a view.
+  
+  Not all backends support named views. Check backend-specific documentation for availability.
+
+crs: |
+  Target Coordinate Reference System. Can be:
+  * An integer/numeric EPSG code (e.g., `5070`).
+  * A character string (e.g., `"EPSG:5070"`).
+  * An `sf::crs` object.
+  * An `sf` object (to extract CRS from).
+
+src_crs: |
+  Source Coordinate Reference System (optional). 
+  If `NULL` (default), the CRS is inferred from the input `x` using `sx_crs()`. 
+  If the input has no CRS, this argument is required.
