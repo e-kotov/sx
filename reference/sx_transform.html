@@ -132,11 +132,6 @@ See <code><a href="sx_options.html">sx_options()</a></code> for persistent confi
 <span class="r-in"><span><span class="co"># Register as view and transform</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="sx_as_view.html">sx_as_view</a></span><span class="op">(</span><span class="va">nc</span>, <span class="st">"nc_raw"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">sx_transform</span><span class="op">(</span><span class="st">"nc_raw"</span>, <span class="st">"EPSG:3857"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # Lazy SedonaDB DataFrame (sedonadb_dataframe)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # Pointer to remote spatial query.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # Call sx_collect() or st_as_sf() to materialize data.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> # Preview:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ┌────────────────────────────────────────────┬─────────┬───┬─────────┬─────────┐</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> │                  geometry                  ┆   AREA  ┆ … ┆  SID79  ┆ NWBIR79 │</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> │                  geometry                  ┆ float64 ┆   ┆ float64 ┆ float64 │</span>
@@ -153,6 +148,7 @@ See <code><a href="sx_options.html">sx_options()</a></code> for persistent confi
 <span class="r-out co"><span class="r-pr">#&gt;</span> ├╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┼╌╌╌╌╌╌╌╌╌┼╌╌╌┼╌╌╌╌╌╌╌╌╌┼╌╌╌╌╌╌╌╌╌┤</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> │ MULTIPOLYGON(((-8543184.961351803 4332877… ┆   0.097 ┆ … ┆     5.0 ┆  1237.0 │</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> └────────────────────────────────────────────┴─────────┴───┴─────────┴─────────┘</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Preview of up to 6 row(s)</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

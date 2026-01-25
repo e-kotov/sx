@@ -201,8 +201,8 @@ Use <code>weight="sum"</code> (relative to target coverage) or <code>weight="tot
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Final Query:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> WITH</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_ed5d7718_925d_4dfe_973a_a1547a7271cd v),</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_f7111283_7720_4dee_8b02_b683dcf0d5d5 v),</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_c01e73bb_a668_4b93_976a_004458ada4ef v),</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_a7dca75d_5781_4a6f_88d3_1005eddef61e v),</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> overlap_calc AS (</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   SELECT</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     s."sid" AS sid,</span>
@@ -214,9 +214,9 @@ Use <code>weight="sum"</code> (relative to target coverage) or <code>weight="tot
 <span class="r-out co"><span class="r-pr">#&gt;</span> SELECT "sid" as sid, ST_Area("geom") as total_area_sid FROM source_geom), aggregated_values AS (</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR74"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   FROM overlap_calc o</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   JOIN sx_view_ed5d7718_925d_4dfe_973a_a1547a7271cd src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_f7111283_7720_4dee_8b02_b683dcf0d5d5 t LEFT JOIN aggregated_values av ON t."tid" = av.tid</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Source View (sx_view_ed5d7718_925d_4dfe_973a_a1547a7271cd) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   JOIN sx_view_c01e73bb_a668_4b93_976a_004458ada4ef src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_a7dca75d_5781_4a6f_88d3_1005eddef61e t LEFT JOIN aggregated_values av ON t."tid" = av.tid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Source View (sx_view_c01e73bb_a668_4b93_976a_004458ada4ef) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Check mass preservation (should be ~1.0)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">result_ext</span><span class="op">$</span><span class="va">BIR74</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">nc</span><span class="op">$</span><span class="va">BIR74</span><span class="op">)</span></span></span>
@@ -231,8 +231,8 @@ Use <code>weight="sum"</code> (relative to target coverage) or <code>weight="tot
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Final Query:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> WITH</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_4ca63e52_2c36_436e_9aae_13b6345c8002 v),</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_dde04f2d_9fd8_4ec6_85ff_3d71aed881ce v),</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_890f76c6_8eb5_4bf2_8104_2f6856201e6b v),</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_8eb1c36b_4883_4c54_bbdc_9f07028ab6a3 v),</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> overlap_calc AS (</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   SELECT</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     s."sid" AS sid,</span>
@@ -244,9 +244,9 @@ Use <code>weight="sum"</code> (relative to target coverage) or <code>weight="tot
 <span class="r-out co"><span class="r-pr">#&gt;</span>       SELECT tid, SUM(overlap_area) as total_area_tid FROM overlap_calc GROUP BY tid), aggregated_values AS (</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(deni.total_area_tid, 0) ) AS "BIR74"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   FROM overlap_calc o</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   JOIN sx_view_4ca63e52_2c36_436e_9aae_13b6345c8002 src ON o.sid = src."sid" LEFT JOIN denom_intensive deni ON o.tid = deni.tid</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_dde04f2d_9fd8_4ec6_85ff_3d71aed881ce t LEFT JOIN aggregated_values av ON t."tid" = av.tid</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Source View (sx_view_4ca63e52_2c36_436e_9aae_13b6345c8002) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   JOIN sx_view_890f76c6_8eb5_4bf2_8104_2f6856201e6b src ON o.sid = src."sid" LEFT JOIN denom_intensive deni ON o.tid = deni.tid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_8eb1c36b_4883_4c54_bbdc_9f07028ab6a3 t LEFT JOIN aggregated_values av ON t."tid" = av.tid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Source View (sx_view_890f76c6_8eb5_4bf2_8104_2f6856201e6b) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># -------------------------------------------------------------------</span></span></span>
 <span class="r-in"><span><span class="co"># Example 2: Using sedonadb_dataframe (lazy evaluation)</span></span></span>
@@ -260,8 +260,8 @@ Use <code>weight="sum"</code> (relative to target coverage) or <code>weight="tot
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Final Query:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> WITH</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_bd3431a6_9170_4240_a4d4_4938da0a6742 v),</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_b2fcaa96_71b5_42bc_a58b_f8e729271d9a v),</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_d3a01789_737a_47de_af84_4500f46b9b14 v),</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_e17cc7d9_d3c3_4c61_8fb2_56fbc80d82eb v),</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> overlap_calc AS (</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   SELECT</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     s."sid" AS sid,</span>
@@ -273,9 +273,9 @@ Use <code>weight="sum"</code> (relative to target coverage) or <code>weight="tot
 <span class="r-out co"><span class="r-pr">#&gt;</span>         SELECT sid, SUM(overlap_area) as total_area_sid FROM overlap_calc GROUP BY sid), aggregated_values AS (</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR74", SUM( (src."BIR79" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR79"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   FROM overlap_calc o</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   JOIN sx_view_bd3431a6_9170_4240_a4d4_4938da0a6742 src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_b2fcaa96_71b5_42bc_a58b_f8e729271d9a t LEFT JOIN aggregated_values av ON t."tid" = av.tid</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Source View (sx_view_bd3431a6_9170_4240_a4d4_4938da0a6742) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   JOIN sx_view_d3a01789_737a_47de_af84_4500f46b9b14 src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_e17cc7d9_d3c3_4c61_8fb2_56fbc80d82eb t LEFT JOIN aggregated_values av ON t."tid" = av.tid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Source View (sx_view_d3a01789_737a_47de_af84_4500f46b9b14) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Materialize when ready</span></span></span>
 <span class="r-in"><span><span class="va">final_sf</span> <span class="op">&lt;-</span> <span class="fu"><a href="sx_collect.html">sx_collect</a></span><span class="op">(</span><span class="va">lazy_result</span><span class="op">)</span></span></span>
@@ -324,8 +324,8 @@ Use <code>weight="sum"</code> (relative to target coverage) or <code>weight="tot
 <span class="r-in"><span><span class="va">geo_result</span> <span class="op">&lt;-</span> <span class="fu">sx_interpolate_aw</span><span class="op">(</span><span class="va">grid</span>, <span class="va">nc</span>, <span class="st">"tid"</span>, <span class="st">"sid"</span>, extensive <span class="op">=</span> <span class="st">"BIR74"</span>, output <span class="op">=</span> <span class="st">"geoarrow"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Final Query:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> WITH</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_55ae8ca9_d736_466e_bb23_ce814e966681 v),</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_f6a6ce82_8968_4a92_9e88_c2f386fb6b3b v),</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_e945a1ee_fb16_4eac_805c_ca06669c6614 v),</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_375bd7b8_03b7_47c4_a875_ba616eb446b1 v),</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> overlap_calc AS (</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   SELECT</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     s."sid" AS sid,</span>
@@ -337,9 +337,9 @@ Use <code>weight="sum"</code> (relative to target coverage) or <code>weight="tot
 <span class="r-out co"><span class="r-pr">#&gt;</span>         SELECT sid, SUM(overlap_area) as total_area_sid FROM overlap_calc GROUP BY sid), aggregated_values AS (</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR74"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   FROM overlap_calc o</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>   JOIN sx_view_55ae8ca9_d736_466e_bb23_ce814e966681 src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_f6a6ce82_8968_4a92_9e88_c2f386fb6b3b t LEFT JOIN aggregated_values av ON t."tid" = av.tid</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Source View (sx_view_55ae8ca9_d736_466e_bb23_ce814e966681) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   JOIN sx_view_e945a1ee_fb16_4eac_805c_ca06669c6614 src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_375bd7b8_03b7_47c4_a875_ba616eb446b1 t LEFT JOIN aggregated_values av ON t."tid" = av.tid</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> DEBUG: Source View (sx_view_e945a1ee_fb16_4eac_805c_ca06669c6614) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

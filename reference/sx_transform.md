@@ -112,11 +112,6 @@ res <- sx_transform(nc, 5070, output = "sf")
 # Register as view and transform
 sx_as_view(nc, "nc_raw")
 sx_transform("nc_raw", "EPSG:3857")
-#> # Lazy SedonaDB DataFrame (sedonadb_dataframe)
-#> # Pointer to remote spatial query.
-#> # 
-#> # Call sx_collect() or st_as_sf() to materialize data.
-#> # Preview:
 #> ┌────────────────────────────────────────────┬─────────┬───┬─────────┬─────────┐
 #> │                  geometry                  ┆   AREA  ┆ … ┆  SID79  ┆ NWBIR79 │
 #> │                  geometry                  ┆ float64 ┆   ┆ float64 ┆ float64 │
@@ -133,5 +128,6 @@ sx_transform("nc_raw", "EPSG:3857")
 #> ├╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┼╌╌╌╌╌╌╌╌╌┼╌╌╌┼╌╌╌╌╌╌╌╌╌┼╌╌╌╌╌╌╌╌╌┤
 #> │ MULTIPOLYGON(((-8543184.961351803 4332877… ┆   0.097 ┆ … ┆     5.0 ┆  1237.0 │
 #> └────────────────────────────────────────────┴─────────┴───┴─────────┴─────────┘
+#> Preview of up to 6 row(s)
 # }
 ```

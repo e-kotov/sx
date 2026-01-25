@@ -190,8 +190,8 @@ result_ext <- sx_interpolate_aw(
 )
 #> DEBUG: Final Query:
 #> WITH
-#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_ed5d7718_925d_4dfe_973a_a1547a7271cd v),
-#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_f7111283_7720_4dee_8b02_b683dcf0d5d5 v),
+#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_c01e73bb_a668_4b93_976a_004458ada4ef v),
+#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_a7dca75d_5781_4a6f_88d3_1005eddef61e v),
 #> overlap_calc AS (
 #>   SELECT
 #>     s."sid" AS sid,
@@ -203,9 +203,9 @@ result_ext <- sx_interpolate_aw(
 #> SELECT "sid" as sid, ST_Area("geom") as total_area_sid FROM source_geom), aggregated_values AS (
 #> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR74"
 #>   FROM overlap_calc o
-#>   JOIN sx_view_ed5d7718_925d_4dfe_973a_a1547a7271cd src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid
-#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_f7111283_7720_4dee_8b02_b683dcf0d5d5 t LEFT JOIN aggregated_values av ON t."tid" = av.tid
-#> DEBUG: Source View (sx_view_ed5d7718_925d_4dfe_973a_a1547a7271cd) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
+#>   JOIN sx_view_c01e73bb_a668_4b93_976a_004458ada4ef src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid
+#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_a7dca75d_5781_4a6f_88d3_1005eddef61e t LEFT JOIN aggregated_values av ON t."tid" = av.tid
+#> DEBUG: Source View (sx_view_c01e73bb_a668_4b93_976a_004458ada4ef) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
 
 # Check mass preservation (should be ~1.0)
 sum(result_ext$BIR74, na.rm = TRUE) / sum(nc$BIR74)
@@ -220,8 +220,8 @@ result_int <- sx_interpolate_aw(
 )
 #> DEBUG: Final Query:
 #> WITH
-#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_4ca63e52_2c36_436e_9aae_13b6345c8002 v),
-#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_dde04f2d_9fd8_4ec6_85ff_3d71aed881ce v),
+#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_890f76c6_8eb5_4bf2_8104_2f6856201e6b v),
+#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_8eb1c36b_4883_4c54_bbdc_9f07028ab6a3 v),
 #> overlap_calc AS (
 #>   SELECT
 #>     s."sid" AS sid,
@@ -233,9 +233,9 @@ result_int <- sx_interpolate_aw(
 #>       SELECT tid, SUM(overlap_area) as total_area_tid FROM overlap_calc GROUP BY tid), aggregated_values AS (
 #> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(deni.total_area_tid, 0) ) AS "BIR74"
 #>   FROM overlap_calc o
-#>   JOIN sx_view_4ca63e52_2c36_436e_9aae_13b6345c8002 src ON o.sid = src."sid" LEFT JOIN denom_intensive deni ON o.tid = deni.tid
-#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_dde04f2d_9fd8_4ec6_85ff_3d71aed881ce t LEFT JOIN aggregated_values av ON t."tid" = av.tid
-#> DEBUG: Source View (sx_view_4ca63e52_2c36_436e_9aae_13b6345c8002) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
+#>   JOIN sx_view_890f76c6_8eb5_4bf2_8104_2f6856201e6b src ON o.sid = src."sid" LEFT JOIN denom_intensive deni ON o.tid = deni.tid
+#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_8eb1c36b_4883_4c54_bbdc_9f07028ab6a3 t LEFT JOIN aggregated_values av ON t."tid" = av.tid
+#> DEBUG: Source View (sx_view_890f76c6_8eb5_4bf2_8104_2f6856201e6b) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
 
 # -------------------------------------------------------------------
 # Example 2: Using sedonadb_dataframe (lazy evaluation)
@@ -249,8 +249,8 @@ lazy_result <- sx_interpolate_aw(
 )
 #> DEBUG: Final Query:
 #> WITH
-#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_bd3431a6_9170_4240_a4d4_4938da0a6742 v),
-#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_b2fcaa96_71b5_42bc_a58b_f8e729271d9a v),
+#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_d3a01789_737a_47de_af84_4500f46b9b14 v),
+#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_e17cc7d9_d3c3_4c61_8fb2_56fbc80d82eb v),
 #> overlap_calc AS (
 #>   SELECT
 #>     s."sid" AS sid,
@@ -262,9 +262,9 @@ lazy_result <- sx_interpolate_aw(
 #>         SELECT sid, SUM(overlap_area) as total_area_sid FROM overlap_calc GROUP BY sid), aggregated_values AS (
 #> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR74", SUM( (src."BIR79" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR79"
 #>   FROM overlap_calc o
-#>   JOIN sx_view_bd3431a6_9170_4240_a4d4_4938da0a6742 src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid
-#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_b2fcaa96_71b5_42bc_a58b_f8e729271d9a t LEFT JOIN aggregated_values av ON t."tid" = av.tid
-#> DEBUG: Source View (sx_view_bd3431a6_9170_4240_a4d4_4938da0a6742) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
+#>   JOIN sx_view_d3a01789_737a_47de_af84_4500f46b9b14 src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid
+#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_e17cc7d9_d3c3_4c61_8fb2_56fbc80d82eb t LEFT JOIN aggregated_values av ON t."tid" = av.tid
+#> DEBUG: Source View (sx_view_d3a01789_737a_47de_af84_4500f46b9b14) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
 
 # Materialize when ready
 final_sf <- sx_collect(lazy_result)
@@ -313,8 +313,8 @@ plot(result_ext["BIR74"], main = "Interpolated Births (1974)", border = NA)
 geo_result <- sx_interpolate_aw(grid, nc, "tid", "sid", extensive = "BIR74", output = "geoarrow")
 #> DEBUG: Final Query:
 #> WITH
-#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_55ae8ca9_d736_466e_bb23_ce814e966681 v),
-#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_f6a6ce82_8968_4a92_9e88_c2f386fb6b3b v),
+#> source_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_e945a1ee_fb16_4eac_805c_ca06669c6614 v),
+#> target_geom AS (SELECT * EXCLUDE ("geometry"), v."geometry" as "geom" FROM sx_view_375bd7b8_03b7_47c4_a875_ba616eb446b1 v),
 #> overlap_calc AS (
 #>   SELECT
 #>     s."sid" AS sid,
@@ -326,8 +326,8 @@ geo_result <- sx_interpolate_aw(grid, nc, "tid", "sid", extensive = "BIR74", out
 #>         SELECT sid, SUM(overlap_area) as total_area_sid FROM overlap_calc GROUP BY sid), aggregated_values AS (
 #> SELECT o.tid, SUM( (src."BIR74" * o.overlap_area) / NULLIF(dens.total_area_sid, 0) ) AS "BIR74"
 #>   FROM overlap_calc o
-#>   JOIN sx_view_55ae8ca9_d736_466e_bb23_ce814e966681 src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid
-#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_f6a6ce82_8968_4a92_9e88_c2f386fb6b3b t LEFT JOIN aggregated_values av ON t."tid" = av.tid
-#> DEBUG: Source View (sx_view_55ae8ca9_d736_466e_bb23_ce814e966681) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
+#>   JOIN sx_view_e945a1ee_fb16_4eac_805c_ca06669c6614 src ON o.sid = src."sid" LEFT JOIN denom_extensive dens ON o.sid = dens.sid
+#> GROUP BY o.tid )SELECT t.*, av.* EXCLUDE (tid) FROM sx_view_375bd7b8_03b7_47c4_a875_ba616eb446b1 t LEFT JOIN aggregated_values av ON t."tid" = av.tid
+#> DEBUG: Source View (sx_view_e945a1ee_fb16_4eac_805c_ca06669c6614) Schema: AREA, PERIMETER, CNTY_, CNTY_ID, NAME, FIPS, FIPSNO, CRESS_ID, BIR74, SID74, NWBIR74, BIR79, SID79, NWBIR79, geometry, sid
 # }
 ```

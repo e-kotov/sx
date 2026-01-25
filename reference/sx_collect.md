@@ -46,6 +46,7 @@ An sf object
 ``` r
 # \donttest{
 library(sf)
+#> Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE
 
 # Load sample data
 nc <- st_read(system.file("shape/nc.shp", package = "sf"), quiet = TRUE)
