@@ -13,10 +13,12 @@ License: MIT + file LICENSE
 URL: https://github.com/e-kotov/sx, https://www.ekotov.pro/sx/
 BugReports: https://github.com/e-kotov/sx/issues
 Depends: 
-    R (>= 4.0)
+    R (>= 4.1.0)
 Imports:
     cli,
     DBI,
+    dbplyr,
+    dplyr,
     duckdb,
     geoarrow,
     glue,
@@ -33,8 +35,6 @@ Imports:
 Suggests: 
     areal,
     arrow,
-    dbplyr,
-    dplyr,
     pkgdown,
     testthat (>= 3.0.0),
     uuid,

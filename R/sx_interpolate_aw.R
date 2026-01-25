@@ -459,26 +459,6 @@ sx_interpolate_aw <- function(
     )
   )
 
-  # DEBUG: Print query and schema
-  print(glue::glue("DEBUG: Final Query:\n{final_query}"))
-  tryCatch(
-    {
-      s_schema <- sedonadb::sd_sql(paste0(
-        "SELECT * FROM ",
-        s_view,
-        " LIMIT 0"
-      )) |>
-        sedonadb::sd_collect() |>
-        names()
-      print(glue::glue(
-        "DEBUG: Source View ({s_view}) Schema: {paste(s_schema, collapse=', ')}"
-      ))
-    },
-    error = function(e) {
-      print(paste("DEBUG: Failed to inspect source schema:", e$message))
-    }
-  )
-
   # Execute query
   res_df <- sx_internal_execute(final_query)
 
