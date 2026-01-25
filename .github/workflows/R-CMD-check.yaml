@@ -57,6 +57,16 @@ jobs:
           extra-packages: any::rcmdcheck
           needs: check
 
+      - name: Install system dependencies (MacOS)
+        if: runner.os == 'macos'
+        run: brew install geos proj
+
+      - name: Install system dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgeos-dev libproj-dev libgdal-dev
+
       - uses: r-lib/actions/check-r-package@v2
         with:
           upload-snapshots: true
