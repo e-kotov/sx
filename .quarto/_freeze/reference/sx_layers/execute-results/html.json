@@ -1,0 +1,15 @@
+{
+  "hash": "835489fe1543ba08d5386a972fc4c915",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"List layers in a spatial file\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## sx_layers\n\n## Description\nLists all layers available in a spatial file (e.g., for GeoPackage, FileGDB, or PostGIS).\n\n\n## Usage\n```r\nsx_layers(path, verbosity = NULL)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| path | Character string. Path to the file (local, HTTP, or S3) to inspect. |\n| verbosity | Character or NULL. Controls message output for this function call.          • `\"quiet\"`: Suppress all informational messages.          • `\"info\"`: Show standard progress and status messages.          • `\"debug\"`: Show additional diagnostic messages for           troubleshooting.  If NULL (the default), uses the global `sx.verbosity` option. See `sx_options()` for persistent configuration. |\n\n\n\n## Value\nA data frame with layer information, typically including `layer_name`, `geometry_type`, and `feature_count`.\n\n\n## Examples\n```r\n\n\n# Path to a multi-layer GPKG\ngpkg_path <- system.file(\"spatial/countries.geojson\", package = \"sx\") # Example\n# sx_layers(gpkg_path)\n\n\n```\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "hash": "b8ef0f7e641d9d1746b088febdb65dea",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Map file extension to GDAL driver name\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## get_driver_from_extension\n\n## Description\nMap file extension to GDAL driver name\n\n\n## Usage\n```r\nget_driver_from_extension(ext)\n```\n\n\n\n\n\n\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

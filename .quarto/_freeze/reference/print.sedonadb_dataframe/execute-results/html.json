@@ -1,0 +1,15 @@
+{
+  "hash": "4fce89de4f51b353840d5e2b8c5c52dd",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Print method for sedonadb_dataframe\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## print.sedonadb_dataframe\n\n## Description\nPrint method for sedonadb_dataframe\n\n\n## Usage\n```r\n## S3 method for class 'sedonadb_dataframe'\nprint(x, ...)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| x | A sedonadb_dataframe object. |\n| ... | Additional arguments (ignored). |\n\n\n\n## Value\nInvisibly returns x.\n\n\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

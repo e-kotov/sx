@@ -1,0 +1,15 @@
+{
+  "hash": "db887ded6f88b5dabe0cb96d8185947f",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Register object as a named SedonaDB view\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## sx_as_view\n\n## Description\nRegisters an `sf` object or `sedonadb_dataframe` as a named view in SedonaDB. This allows the data to be referenced by name in subsequent ssf operations without re-uploading.\n\n\n## Usage\n```r\nsx_as_view(x, name, overwrite = TRUE, verbosity = NULL)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| x | An `sf` object or `sedonadb_dataframe`. |\n| name | Character. The name to register the view as in the active backend. |\n| overwrite | Logical. If `TRUE`, overwrites any existing view with the same name. Default is `FALSE`. |\n| verbosity | Character or NULL. Controls message output for this function call.          • `\"quiet\"`: Suppress all informational messages.          • `\"info\"`: Show standard progress and status messages.          • `\"debug\"`: Show additional diagnostic messages for           troubleshooting.  If NULL (the default), uses the global `sx.verbosity` option. See `sx_options()` for persistent configuration. |\n\n\n\n## Value\nThe view name (invisibly).\n\n\n## Examples\n```r\n\n\nlibrary(sf)\nnc <- st_read(system.file(\"shape/nc.shp\", package = \"sf\"), quiet = TRUE)\n\n# Register as a named view\nsx_as_view(nc, \"nc_counties\")\n\n# Now use by name in sx functions\nbox <- st_bbox(nc[1:10, ]) |> st_as_sfc() |> st_as_sf()\nresult <- sx_filter(\"nc_counties\", box, output = \"sf\")\n\n# Can also register sedonadb_dataframe results\nlazy_result <- sx_filter(nc, box, output = \"lazy\")\nsx_as_view(lazy_result, \"filtered_nc\")\n\n\n\n```\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

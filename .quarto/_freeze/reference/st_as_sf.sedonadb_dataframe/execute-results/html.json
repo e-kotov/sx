@@ -1,0 +1,15 @@
+{
+  "hash": "e895b6fb0816fc5eaa596a2c62174952",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Convert sedonadb_dataframe to sf\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## st_as_sf.sedonadb_dataframe\n\n## Description\nConvert sedonadb_dataframe to sf\n\n\n## Usage\n```r\n## S3 method for class 'sedonadb_dataframe'\nst_as_sf(x, ...)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| x | A sedonadb_dataframe object. |\n| ... | Additional arguments passed to `sx_collect`. |\n\n\n\n## Value\nAn sf object.\n\n\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

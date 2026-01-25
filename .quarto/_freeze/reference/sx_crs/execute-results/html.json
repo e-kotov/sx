@@ -1,0 +1,15 @@
+{
+  "hash": "3370a9a566d3afa4a6c26780f6b6c92b",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Get CRS from a SedonaDB view or sedonadb_dataframe\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## sx_crs\n\n## Description\n\nExtracts the Coordinate Reference System (CRS) from a SedonaDB view name or `sedonadb_dataframe` by reading the Arrow schema metadata. \n\n\n\n This function returns a standard `sf::crs` object, ensuring full compatibility with the `sf` ecosystem.\n\n\n## Usage\n```r\nsx_crs(x, verbosity = NULL)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| x | An `sf` object, `sedonadb_dataframe`, or view name (character) for which to extract the CRS. |\n| verbosity | Character or NULL. Controls message output for this function call.          • `\"quiet\"`: Suppress all informational messages.          • `\"info\"`: Show standard progress and status messages.          • `\"debug\"`: Show additional diagnostic messages for           troubleshooting.  If NULL (the default), uses the global `sx.verbosity` option. See `sx_options()` for persistent configuration. |\n\n\n\n## Value\nAn object of class `crs` (from the `sf` package).\n\n\n## Examples\n```r\n\n\nx <- sx_read(system.file(\"shape/nc.shp\", package = \"sf\"), quiet = TRUE)\nsx_crs(x)\n\n\n\n```\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

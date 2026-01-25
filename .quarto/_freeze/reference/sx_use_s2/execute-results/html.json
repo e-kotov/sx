@@ -1,0 +1,15 @@
+{
+  "hash": "8669b1a3e6e8e133f63cf19b5cd0c05f",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Set or get the global S2 usage preference for sx\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## sx_use_s2\n\n## Description\nExplicitly controls whether `sx` functions should use spherical geometry (S2) logic by default.\n\n\n## Usage\n```r\nsx_use_s2(use)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| use | Logical. `TRUE` to enable S2 by default, `FALSE` to disable. If missing, returns the current global setting. |\n\n## Details\n\nThis setting acts as a global default for `sx` functions. It can comprise: \n\n\n\n • *Global Default*: Unset (NULL). `sx` defaults to `TRUE` (Geometric safety) if backend supports it. \n\n\n\n • *User Override*: Set via this function. \n\n\n\n • *Per-Call Override*: Arguments `use_s2` in sx_* functions take highest precedence.\n\n\n## Value\nLogical. The current setting (invisibly if `use` is provided).\n\n\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

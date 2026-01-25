@@ -1,0 +1,15 @@
+{
+  "hash": "6b1279713557e6b071674d6ccd4d8f22",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Ingest data from DuckDB to SedonaDB\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## sx_duckdb_to_sedona\n\n## Description\nIngests a DuckDB table, view, or `dbplyr` query into SedonaDB. This operation uses zero-copy Arrow streaming to transfer data efficiently between DuckDB and SedonaDB.\n\n\n## Usage\n```r\nsx_duckdb_to_sedona(\n  data,\n  conn = NULL,\n  name = NULL,\n  materialize = TRUE,\n  verbosity = NULL\n)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| data | A `tbl_duckdb_connection` (from `dbplyr`), or a character string representing a table/view name in DuckDB. |\n| conn | A `duckdb_connection` object. Required if `data` is a character string. |\n| name | Character string. Optional name for the registered view in SedonaDB. If `NULL`, a temporary name is generated. |\n| materialize | Logical. If `TRUE` (default), force materialization of the data in SedonaDB to complete the transfer. If `FALSE`, returns a lazy pointer (safer for huge datasets, but source connection must remain open). |\n| verbosity | Character or NULL. Controls message output for this function call.          • `\"quiet\"`: Suppress all informational messages.          • `\"info\"`: Show standard progress and status messages.          • `\"debug\"`: Show additional diagnostic messages for           troubleshooting.  If NULL (the default), uses the global `sx.verbosity` option. See `sx_options()` for persistent configuration. |\n\n\n\n## Value\nA `sedonadb_dataframe`.\n\n\n## Examples\n```r\n\n\nlibrary(sx)\nlibrary(dplyr)\nlibrary(dbplyr)\nlibrary(duckdb)\n\ncon <- dbConnect(duckdb())\ndbExecute(con, \"INSTALL spatial; LOAD spatial;\")\n\n# Create a table in DuckDB\ndbExecute(con, \"CREATE TABLE points (id INTEGER, geom GEOMETRY)\")\ndbExecute(con, \"INSERT INTO points VALUES (1, ST_Point(0,0))\")\n\n# Option 1: Ingest from dbplyr object (connection auto-detected)\ntbl_points <- tbl(con, \"points\")\nsdf <- sx_duckdb_to_sedona(tbl_points)\n\n# Option 2: Ingest from table name (requires connection)\nsdf_2 <- sx_duckdb_to_sedona(\"points\", conn = con)\n\n# Option 3: Ingest and register as named view\nsx_duckdb_to_sedona(\"points\", conn = con, name = \"sedona_points_view\")\n\ndbDisconnect(con)\n\n\n```\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

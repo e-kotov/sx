@@ -1,0 +1,15 @@
+{
+  "hash": "20677ca835d071fa9bf69c436d3ed001",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Get list of supported spatial drivers and file formats\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## sx_drivers\n\n## Description\nReturns a data frame of spatial drivers supported by the current backend. For the DuckDB reader, this includes all GDAL-supported formats.\n\n\n## Usage\n```r\nsx_drivers(verbosity = NULL)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| verbosity | Character or NULL. Controls message output for this function call.          • `\"quiet\"`: Suppress all informational messages.          • `\"info\"`: Show standard progress and status messages.          • `\"debug\"`: Show additional diagnostic messages for           troubleshooting.  If NULL (the default), uses the global `sx.verbosity` option. See `sx_options()` for persistent configuration. |\n\n\n\n## Value\n\nA data frame with columns: \n\n\n\n • `short_name`: Driver short name (e.g., \"GPKG\") \n\n\n\n • `long_name`: Descriptive name (e.g., \"GeoPackage\") \n\n\n\n • `can_read`: Logical. Whether the driver supports reading. \n\n\n\n • `can_write`: Logical. Whether the driver supports writing. \n\n\n\n • `can_create`: Logical. Whether the driver supports creating new files.\n\n\n## Examples\n```r\n\n\n# List all supported drivers\ndrivers <- sx_drivers()\nhead(drivers)\n\n# Check for specific driver\n\"GPKG\" %in% drivers$short_name\n\n\n```\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "vignettes/quickstart.qmd": {
+    "quickstart.html": "4b4aee28"
+  },
+  "LICENSE.md": {
+    "LICENSE.html": "fc949a57"
+  },
+  "devnotes.md": {
+    "devnotes.html": "530d7881"
+  },
+  "conductor/product.md": {
+    "product.html": "9c2c9d9a"
+  },
+  "conductor/archive/arch_unary_20260114/plan.md": {
+    "plan.html": "fb58d898"
+  },
+  "conductor/archive/arch_unary_20260114/spec.md": {
+    "spec.html": "26a43a47"
+  },
+  "conductor/workflow.md": {
+    "workflow.html": "c746fab5"
+  },
+  "conductor/tech-stack.md": {
+    "tech-stack.html": "298068cf"
+  },
+  "conductor/code_styleguides/R.md": {
+    "R.html": "77c172bf"
+  },
+  "conductor/tracks.md": {
+    "tracks.html": "3bc408b9"
+  },
+  "conductor/product-guidelines.md": {
+    "product-guidelines.html": "5d2f6ebf"
+  },
+  "reference/sx_write.qmd": {
+    "sx_write.html": "73a42a74"
+  },
+  "reference/sx_simplify.qmd": {
+    "sx_simplify.html": "d089fcad"
+  },
+  "reference/sx_as_view.qmd": {
+    "sx_as_view.html": "e34d9e48"
+  },
+  "reference/sx_interpolate_aw.qmd": {
+    "sx_interpolate_aw.html": "76d53147"
+  },
+  "reference/sx_buffer.qmd": {
+    "sx_buffer.html": "58807a1b"
+  },
+  "reference/sx_filter.qmd": {
+    "sx_filter.html": "f2292e0d"
+  },
+  "reference/get_driver_from_extension.qmd": {
+    "get_driver_from_extension.html": "bf3e6389"
+  },
+  "inst/templates/reference.qmd": {
+    "reference.html": "77fa855b"
+  },
+  "reference/sx_sitrep.qmd": {
+    "sx_sitrep.html": "abd5955d"
+  },
+  "reference/sx_options.qmd": {
+    "sx_options.html": "d2a631c0"
+  },
+  "reference/sx_drivers.qmd": {
+    "sx_drivers.html": "051c2127"
+  },
+  "reference/sx_use_s2.qmd": {
+    "sx_use_s2.html": "9253ec65"
+  },
+  "reference/sx_limit_duckdb_conn.qmd": {
+    "sx_limit_duckdb_conn.html": "92d1c07f"
+  },
+  "reference/get_extension_for_driver.qmd": {
+    "get_extension_for_driver.html": "64231261"
+  },
+  "reference/print.sedonadb_dataframe.qmd": {
+    "print.sedonadb_dataframe.html": "8f222de1"
+  },
+  "reference/sx_join.qmd": {
+    "sx_join.html": "c981f0fe"
+  },
+  "reference/st_as_sf.sedonadb_dataframe.qmd": {
+    "st_as_sf.sedonadb_dataframe.html": "8bc8a6a9"
+  },
+  "reference/index.qmd": {
+    "index.html": "9163bcf1"
+  },
+  "reference/sx_centroid.qmd": {
+    "sx_centroid.html": "df45701b"
+  },
+  "reference/sx_crs.qmd": {
+    "sx_crs.html": "2dc165ea"
+  },
+  "reference/sx_layers.qmd": {
+    "sx_layers.html": "71799454"
+  },
+  "reference/sx_envelope.qmd": {
+    "sx_envelope.html": "e10a4478"
+  },
+  "reference/sx_collect.qmd": {
+    "sx_collect.html": "46478cf0"
+  },
+  "reference/sx_read.qmd": {
+    "sx_read.html": "89b9d87b"
+  },
+  "reference/sx_duckdb_to_sedona.qmd": {
+    "sx_duckdb_to_sedona.html": "2b91f41e"
+  },
+  "index.qmd": {
+    "index.html": "ae37c27a"
+  }
+}

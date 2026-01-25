@@ -1,0 +1,15 @@
+{
+  "hash": "e2e8655c11db2e0dca28caf1d9cd1310",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Get extension for a driver (inverse mapping)\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## get_extension_for_driver\n\n## Description\nGet extension for a driver (inverse mapping)\n\n\n## Usage\n```r\nget_extension_for_driver(driver)\n```\n\n\n\n\n\n\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

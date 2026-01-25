@@ -1,0 +1,15 @@
+{
+  "hash": "ab8538ca270f64638d837ff56e42e293",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Collect SedonaDB result to sf with Safety Guardrails\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## sx_collect\n\n## Description\nMaterializes a lazy sedonadb_dataframe into an R sf object. Checks row count against a safety threshold before downloading to prevent crashes from massive datasets.\n\n\n## Usage\n```r\nsx_collect(x, force = FALSE, verbosity = NULL)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| x | An `sf` object, `sedonadb_dataframe`, or view name (character) to be collected. |\n| force | Logical. If `TRUE`, bypasses the row count safety check when collecting data via [sx_collect()]. Use with caution on large datasets. |\n| verbosity | Character or NULL. Controls message output for this function call.          • `\"quiet\"`: Suppress all informational messages.          • `\"info\"`: Show standard progress and status messages.          • `\"debug\"`: Show additional diagnostic messages for           troubleshooting.  If NULL (the default), uses the global `sx.verbosity` option. See `sx_options()` for persistent configuration. |\n\n\n\n## Value\nAn sf object\n\n\n## Examples\n```r\n\n\nlibrary(sf)\n\n# Load sample data\nnc <- st_read(system.file(\"shape/nc.shp\", package = \"sf\"), quiet = TRUE)\nbox <- st_bbox(nc[1:10, ]) |> st_as_sfc() |> st_as_sf()\n\n# -------------------------------------------------------------------\n# Example 1: Collect from sedonadb_dataframe (lazy result)\n# -------------------------------------------------------------------\nlazy_result <- sx_filter(nc, box, output = \"lazy\")\nsf_result <- sx_collect(lazy_result)\nclass(sf_result)  # \"sf\"\n\n# -------------------------------------------------------------------\n# Example 2: Collect from a named view\n# -------------------------------------------------------------------\nsx_as_view(nc, \"nc_data\")\nsf_from_view <- sx_collect(\"nc_data\")\n\n# ---\n# Note: sx_collect has a safety limit (default 1M rows).\n# Use force = TRUE to bypass if you're sure about memory capacity:\n# sx_collect(large_lazy_result, force = TRUE)\n\n\n\n```\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

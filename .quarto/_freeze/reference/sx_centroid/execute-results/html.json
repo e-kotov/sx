@@ -1,0 +1,15 @@
+{
+  "hash": "eb20196e6aa3f4c8bbca0dd8c9644a4a",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Compute centroid of geometries\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## sx_centroid\n\n## Description\nCompute the centroid of this geometry.\n\n\n## Usage\n```r\nsx_centroid(\n  x,\n  of_largest_polygon = FALSE,\n  output = NULL,\n  view_name = NULL,\n  verbosity = NULL,\n  ...\n)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| x | Input object (sf, sedonadb_dataframe, or character view name). |\n| of_largest_polygon | Logical. If `TRUE`, returns the centroid of the largest polygon of a multipolygon. (Not yet supported by SedonaDB backend, ignored with warning if TRUE). |\n| output | Character or NULL. Output type: `sedonadb_dataframe` (default), `sf`, `tibble`, `geoarrow`, or `raw`. If NULL, uses `getOption(\"sx.output_type\", \"sedonadb_dataframe\")`.  Output types:          • `sedonadb_dataframe`: Lazy data frame (no collection).          • `sf`: Materialized sf object.          • `tibble`: Tibble without geometry.          • `geoarrow`: Tibble with `geoarrow_vctr` geometry           (Arrow-native).          • `raw`: Tibble with geometry as raw WKB bytes (for database           import).  |\n| view_name | Character (optional). Name to register the result as a persistent view in the active backend. If NULL (default), returns the result directly without creating a view.  Not all backends support named views. Check backend-specific documentation for availability. |\n| verbosity | Character or NULL. Controls message output for this function call.          • `\"quiet\"`: Suppress all informational messages.          • `\"info\"`: Show standard progress and status messages.          • `\"debug\"`: Show additional diagnostic messages for           troubleshooting.  If NULL (the default), uses the global `sx.verbosity` option. See `sx_options()` for persistent configuration. |\n| ... | Ignored. Used to catch and warn about unsupported sf arguments. |\n\n\n\n## Value\nResult (type depends on `output`)\n\n\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "hash": "6cddcb13f3d5161c8eff1dccd42276e1",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"{{{{notitle.title}}}}\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## {{{{notitle.alias}}}}\n\n{{{{title.description}}}}\n\n{{{{title.format}}}}\n\n{{{{title.usage}}}}\n\n{{{{title.arguments}}}}\n\n{{{{title.details}}}}\n\n{{{{title.section}}}}\n\n{{{{title.value}}}}\n\n{{{{title.note}}}}\n\n{{{{title.examples}}}}\n\n{{{{title.seealso}}}}\n\n{{{{title.author}}}}\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

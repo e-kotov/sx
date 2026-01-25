@@ -1,0 +1,15 @@
+{
+  "hash": "28315072f89abc7fe5af12c3754e23f6",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Report sx configuration status\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## sx_sitrep\n\n## Description\nDisplays useful information about the current configuration, including global options and the status of the SedonaDB context.\n\n\n## Usage\n```r\nsx_sitrep(verbosity = NULL)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| verbosity | Character or NULL. Controls message output for this function call.          • `\"quiet\"`: Suppress all informational messages.          • `\"info\"`: Show standard progress and status messages.          • `\"debug\"`: Show additional diagnostic messages for           troubleshooting.  If NULL (the default), uses the global `sx.verbosity` option. See `sx_options()` for persistent configuration. |\n\n\n\n## Value\nInvisibly returns a list with the current status configuration.\n\n\n## Examples\n\n::: {.cell}\n\n```{.r .cell-code}\nsx_sitrep()\n```\n:::\n\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

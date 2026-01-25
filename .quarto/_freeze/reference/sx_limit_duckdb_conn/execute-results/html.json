@@ -1,0 +1,15 @@
+{
+  "hash": "cce89836299643d359bf9e41df1e60c3",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Manually applies sx resource limits (threads, memory) to a given DuckDB connection.\"\nexecute:\n  eval: true\n  freeze: true\n---\n\n\n::: {.cell}\n::: {.cell-output .cell-output-stderr}\n\n```\nRegistered S3 method overwritten by 'sedonadb':\n  method                   from\n  print.sedonadb_dataframe sx  \n```\n\n\n:::\n:::\n\n\n## sx_limit_duckdb_conn\n\n## Description\nManually applies sx resource limits (threads, memory) to a given DuckDB connection.\n\n\n## Usage\n```r\nsx_limit_duckdb_conn(conn, threads = NULL, memory_limit_gb = NULL)\n```\n\n## Arguments\n|Arguments|Description|\n|---|---|\n| conn | A DuckDB connection object (from `DBI::dbConnect`). |\n| threads | Integer. Number of threads to use. If `NULL` (default), uses the global `sx.duckdb.threads` option. Providing a value pins the connection. |\n| memory_limit_gb | Numeric or character. Memory limit to use. If `NULL` (default), uses the global `sx.duckdb.memory_limit_gb` option. Providing a value pins the connection. |\n\n## Details\n\nWhen `threads` or `memory_limit_gb` are explicitly provided, the connection is \"pinned\" in an internal registry. Pinned connections are *immune* to global policy enforcement (see `sx_options(duckdb_enforcement_mode = \"all\")`), ensuring that manual engineering decisions are respected. \n\n\n\n To unpin a connection and return it to global policy management, call this function without any limit arguments.\n\n\n## Value\nInvisibly returns the connection.\n\n\n\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}
