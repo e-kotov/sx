@@ -52,30 +52,20 @@ jobs:
           use-public-rspm: true
           extra-repositories: https://apache.r-universe.dev
 
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          extra-packages: any::rcmdcheck
-          needs: check
-
-      - name: Install system dependencies (MacOS)
-        if: runner.os == 'macos'
-        run: brew install geos proj
-
       - name: Install system dependencies (Linux)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y libgeos-dev libproj-dev libgdal-dev
 
-      - name: Fix Windows PATH for spatial DLLs
-        if: runner.os == 'Windows'
-        run: |
-          # Try to find PROJ/GEOS DLLs from sf and add them to PATH
-          # This helps sedonadb's Rust backend find them
-          SF_PATH=$(Rscript -e "cat(system.file('libs/x64', package='sf'))")
-          echo "D:/a/_temp/Library/sf/libs/x64" >> $GITHUB_PATH
-          echo "$SF_PATH" >> $GITHUB_PATH
-        shell: bash
+      - name: Install system dependencies (MacOS)
+        if: runner.os == 'macos'
+        run: brew install geos proj
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rcmdcheck
+          needs: check
 
       - uses: r-lib/actions/check-r-package@v2
         with:
