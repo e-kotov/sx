@@ -123,6 +123,17 @@ You can install the development version of `{sx}` from
 [GitHub](https://github.com/e-kotov/sx) with:
 
 ``` r
+install.packages(
+  'sedonadb',
+  repos = c('https://apache.r-universe.dev', 'https://cloud.r-project.org')
+)
+# install.packages("pak") # if you don't have pak installed
+pak::pak("e-kotov/sx")
+```
+
+Or from R-Universe:
+
+``` r
 install.packages('sx', repos = c('https://e-kotov.r-universe.dev', 'https://apache.r-universe.dev', 'https://cloud.r-project.org'))
 ```
 
