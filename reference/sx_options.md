@@ -65,13 +65,20 @@ sx_options(
   Positive numeric or "Auto". Memory limit for DuckDB (e.g., 4 or
   "4GB").
 
-  - `"all"`: Apply limits to ALL connections (restoring them
-    afterwards).
+- duckdb_enforcement_mode:
 
-  **Note on Policy Immunity:** Connections that have been manually
-  configured via `sx_limit_duckdb_conn(threads = ..., memory = ...)` are
-  "pinned" and will **not** be affected by global enforcement, even in
-  `"all"` mode.
+  Character. Controls resource limit enforcement scope:
+
+  - `"internal"` (default): Limits apply only to internal `sx`
+    connections.
+
+  - `"all"`: Limits apply to **all** observable DuckDB connections.
+
+  **Note on Policy Immunity:** Connections manually configured via
+  [`sx_limit_duckdb_conn()`](https://www.ekotov.pro/sx/reference/sx_limit_duckdb_conn.md)
+  (with explicit limits) are "pinned" in an internal registry. Pinned
+  connections are **immune** to global policy enforcement, ensuring that
+  manual engineering decisions are respected.
 
   If `NULL` (the default), the existing option is not changed.
 

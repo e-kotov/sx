@@ -24,7 +24,9 @@ sx_buffer(
 
 - dist:
 
-  Numeric. Buffer distance.
+  A single numeric value representing the buffer distance. Note:
+  SedonaDB currently does not support column-based distances for
+  buffering.
 
 - output:
 

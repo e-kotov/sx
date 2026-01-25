@@ -93,10 +93,16 @@ and may not be visible via SQL <code>SHOW ALL</code>.</p></dd>
 
 
 <dt id="arg-duckdb-memory-limit-gb">duckdb_memory_limit_gb<a class="anchor" aria-label="anchor" href="#arg-duckdb-memory-limit-gb"></a></dt>
-<dd><p>Positive numeric or "Auto". Memory limit for DuckDB (e.g., 4 or "4GB").</p><ul><li><p><code>"all"</code>: Apply limits to ALL connections (restoring them afterwards).</p></li>
-</ul><p><strong>Note on Policy Immunity:</strong> Connections that have been manually configured
-via <code>sx_limit_duckdb_conn(threads = ..., memory = ...)</code> are "pinned" and
-will <strong>not</strong> be affected by global enforcement, even in <code>"all"</code> mode.</p>
+<dd><p>Positive numeric or "Auto". Memory limit for DuckDB (e.g., 4 or "4GB").</p></dd>
+
+
+<dt id="arg-duckdb-enforcement-mode">duckdb_enforcement_mode<a class="anchor" aria-label="anchor" href="#arg-duckdb-enforcement-mode"></a></dt>
+<dd><p>Character. Controls resource limit enforcement scope:</p><ul><li><p><code>"internal"</code> (default): Limits apply only to internal <code>sx</code> connections.</p></li>
+<li><p><code>"all"</code>: Limits apply to <strong>all</strong> observable DuckDB connections.</p></li>
+</ul><p><strong>Note on Policy Immunity:</strong> Connections manually configured via
+<code><a href="sx_limit_duckdb_conn.html">sx_limit_duckdb_conn()</a></code> (with explicit limits) are "pinned" in an internal
+registry. Pinned connections are <strong>immune</strong> to global policy enforcement,
+ensuring that manual engineering decisions are respected.</p>
 <p>If <code>NULL</code> (the default), the existing option is not changed.</p></dd>
 
 </dl></div>
