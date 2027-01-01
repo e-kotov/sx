@@ -34,7 +34,9 @@ jobs:
           - {os: ubuntu-latest,  r: 'oldrel-1'}
           - {os: ubuntu-latest,  r: 'oldrel-2'}
           - {os: ubuntu-latest,  r: 'oldrel-3'}
-          - {os: ubuntu-latest,  r: 'oldrel-4'}
+          # R 4.2 looks up stats::filter() instead of dplyr::filter() and wrongly
+          # warns that filter.sedonadb_dataframe is missing (removed in R 4.3)
+          - {os: ubuntu-latest,  r: 'oldrel-4', error-on: '"error"'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -101,5 +103,6 @@ jobs:
 
       - uses: r-lib/actions/check-r-package@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
+          error-on: ${{ matrix.config.error-on || '"warning"' }}
           upload-snapshots: true
           build_args: 'c("--no-manual","--compact-vignettes=gs+qpdf")'
