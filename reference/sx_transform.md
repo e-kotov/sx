@@ -112,6 +112,7 @@ res <- sx_transform(nc, 5070, output = "sf")
 # Register as view and transform
 sx_as_view(nc, "nc_raw")
 sx_transform("nc_raw", "EPSG:3857")
+#> <sedonab_dataframe: ?? x 15>
 #> ┌────────────────────────────────────────────┬─────────┬───┬─────────┬─────────┐
 #> │                  geometry                  ┆   AREA  ┆ … ┆  SID79  ┆ NWBIR79 │
 #> │                  geometry                  ┆ float64 ┆   ┆ float64 ┆ float64 │

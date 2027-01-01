@@ -48,6 +48,7 @@ All sx functions accepting spatial data should use the unified input
 funnel:
 
 ``` r
+
 x_prepared <- sx_prepare_input(x, "x")
 on.exit({
   if (x_prepared$cleanup) sx_drop_view(x_prepared$view)
@@ -61,6 +62,7 @@ x_geom <- get_geom_column(x_view)
 Use the internal execute function:
 
 ``` r
+
 sql <- glue::glue("SELECT ST_Function(v1.{x_geom}) AS {x_geom}, v1.* EXCLUDE ({x_geom}) FROM {x_view} v1")
 res_df <- sx_internal_execute(sql)
 ```
@@ -70,6 +72,7 @@ res_df <- sx_internal_execute(sql)
 Return results through the unified output handler:
 
 ``` r
+
 sx_handle_output(res_df, output, view_name = view_name)
 ```
 
@@ -78,6 +81,7 @@ sx_handle_output(res_df, output, view_name = view_name)
 Use `sx_docs()` for reusable parameter documentation:
 
 ``` r
+
 #' @param x `r sx_docs("x", role = "to transform")`
 #' @param output `r sx_docs("output")`
 #' @param verbosity `r sx_docs("verbosity")`

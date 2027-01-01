@@ -46,21 +46,29 @@ A data frame with columns:
 # \donttest{
 # List all supported drivers
 drivers <- sx_drivers()
+#> duckdb keeps downloaded extensions and secrets in a temporary directory:
+#> ℹ /tmp/RtmpjYz1zN/duckdb
+#> This is removed when the R session ends.
+#> • Extensions are re-downloaded each session.
+#> • Secrets are lost.
+#> ℹ Run duckdb(shared_home = TRUE) (or create ~/.duckdb) to keep them (suitable for most users).
+#> ℹ Run duckdb(shared_home = FALSE) to accept the temporary directory (and silence this message).
+#> ℹ See ?duckdb_storage for details and alternatives.
 head(drivers)
 #>       short_name                   long_name can_create can_copy can_open
 #> 1 ESRI Shapefile              ESRI Shapefile       TRUE    FALSE     TRUE
 #> 2   MapInfo File                MapInfo File       TRUE    FALSE     TRUE
-#> 3        UK .NTF                     UK .NTF      FALSE    FALSE     TRUE
-#> 4          LVBAG Kadaster LV BAG Extract 2.0      FALSE    FALSE     TRUE
-#> 5            S57              IHO S-57 (ENC)       TRUE    FALSE     TRUE
-#> 6            DGN            Microstation DGN       TRUE    FALSE     TRUE
+#> 3          LVBAG Kadaster LV BAG Extract 2.0      FALSE    FALSE     TRUE
+#> 4            S57              IHO S-57 (ENC)       TRUE    FALSE     TRUE
+#> 5            DGN            Microstation DGN       TRUE    FALSE     TRUE
+#> 6        OGR_VRT    VRT - Virtual Datasource      FALSE    FALSE     TRUE
 #>                                         help_url can_read can_write
 #> 1 https://gdal.org/drivers/vector/shapefile.html     TRUE      TRUE
 #> 2     https://gdal.org/drivers/vector/mitab.html     TRUE      TRUE
-#> 3       https://gdal.org/drivers/vector/ntf.html     TRUE     FALSE
-#> 4     https://gdal.org/drivers/vector/lvbag.html     TRUE     FALSE
-#> 5       https://gdal.org/drivers/vector/s57.html     TRUE      TRUE
-#> 6       https://gdal.org/drivers/vector/dgn.html     TRUE      TRUE
+#> 3     https://gdal.org/drivers/vector/lvbag.html     TRUE     FALSE
+#> 4       https://gdal.org/drivers/vector/s57.html     TRUE      TRUE
+#> 5       https://gdal.org/drivers/vector/dgn.html     TRUE      TRUE
+#> 6       https://gdal.org/drivers/vector/vrt.html     TRUE     FALSE
 
 # Check for specific driver
 "GPKG" %in% drivers$short_name

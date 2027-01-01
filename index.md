@@ -135,6 +135,7 @@ You can install the development version of
 [GitHub](https://github.com/e-kotov/sx) with:
 
 ``` r
+
 install.packages(
   'sedonadb',
   repos = c('https://apache.r-universe.dev', 'https://cloud.r-project.org')
@@ -146,6 +147,7 @@ pak::pak("e-kotov/sx")
 Or from R-Universe:
 
 ``` r
+
 install.packages('sx', repos = c('https://e-kotov.r-universe.dev', 'https://apache.r-universe.dev', 'https://cloud.r-project.org'))
 ```
 
@@ -156,6 +158,7 @@ interpolation using `sx`, mirroring the common `sf` workflow but backed
 by SedonaDB.
 
 ``` r
+
 library(sx)
 library(sf)
 library(dplyr)
