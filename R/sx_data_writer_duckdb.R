@@ -119,6 +119,13 @@ duckdb_data_writer <- function(
     copy_ops <- utils::modifyList(copy_ops, options)
   }
 
+  # On Windows, GDAL writes on several threads make R hang when it exits
+  # (duckdb >= 2.0, https://github.com/duckdb/duckdb-r/issues/2978).
+  # The connection is only used for this export, so nothing needs restoring.
+  if (!is_native && .Platform$OS.type == "windows") {
+    DBI::dbExecute(duckdb_conn, "SET threads = 1;")
+  }
+
   # 7. Execute COPY
   opt_str <- format_copy_options(copy_ops)
   query <- sprintf("COPY %s TO '%s' (%s)", sql_source, path, opt_str)
