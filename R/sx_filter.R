@@ -195,12 +195,12 @@ sx_filter <- function(
   )
 
   # Build full SQL query
-  # Use DISTINCT to act as proper filter (preserve x features only once)
+  # A semi join keeps each x feature at most once, without comparing geometries
   sql <- glue::glue(
     "
-    SELECT DISTINCT v1.*
-    FROM {x_view} v1, {y_view} v2
-    WHERE {predicate_call}
+    SELECT v1.*
+    FROM {x_view} v1
+    LEFT SEMI JOIN {y_view} v2 ON {predicate_call}
   "
   )
 

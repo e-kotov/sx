@@ -1,21 +1,20 @@
 # Tests for S2 (spherical geometry) support
 
-test_that("sx_internal_use_s2 respects sf_use_s2 setting", {
+test_that("sx_internal_use_s2 respects sx_use_s2 setting", {
   skip_if_not_installed("sf")
   skip_if_not_installed("sedonadb")
 
-  # Save current state
-  original_s2 <- sf::sf_use_s2()
-
-  # Clear any cached S2 detection
+  withr::local_options(sx_use_s2 = NULL)
   sx_internal_clear_s2_cache()
 
-  # When sf_use_s2 is FALSE, sx_internal_use_s2 should return FALSE
-  suppressMessages(sf::sf_use_s2(FALSE))
+  sx_use_s2(FALSE)
   expect_false(sx_internal_use_s2())
 
-  # Restore
-  suppressMessages(sf::sf_use_s2(original_s2))
+  # sf's own switch must not change sx (see test-s2-decoupling-internal.R)
+  sx_use_s2(TRUE)
+  original_s2 <- suppressMessages(sf::sf_use_s2(FALSE))
+  on.exit(suppressMessages(sf::sf_use_s2(original_s2)), add = TRUE)
+  expect_identical(sx_internal_use_s2(), sx_internal_has_s2_support())
 })
 
 test_that("sx_internal_has_s2_support detects backend capabilities", {
@@ -46,13 +45,11 @@ test_that("sx_internal_maybe_cast_geography returns appropriate SQL", {
   # Get the dataframe
   df <- sedonadb::sd_view(view_name)
 
-  # Save current state
-  original_s2 <- suppressMessages(sf::sf_use_s2())
-  on.exit(suppressMessages(sf::sf_use_s2(original_s2)), add = TRUE)
+  withr::local_options(sx_use_s2 = NULL)
   sx_internal_clear_s2_cache()
 
   # When S2 is enabled and data is geographic
-  suppressMessages(sf::sf_use_s2(TRUE))
+  sx_use_s2(TRUE)
 
   # The result should depend on backend S2 support
   if (sx_internal_has_s2_support()) {
@@ -62,7 +59,7 @@ test_that("sx_internal_maybe_cast_geography returns appropriate SQL", {
   }
 
   # When S2 is disabled
-  suppressMessages(sf::sf_use_s2(FALSE))
+  sx_use_s2(FALSE)
   result <- sx_internal_maybe_cast_geography(df, "geometry", "v1")
   # Should NOT contain Geography casting
   expect_equal(result, 'v1."geometry"')
@@ -86,4 +83,26 @@ test_that("sx_internal_is_geographic correctly identifies CRS type", {
 
   df_proj <- sedonadb::sd_view(view_proj)
   expect_false(sx_internal_is_geographic(df_proj))
+})
+
+test_that("predicates without S2 support fall back to planar geometry", {
+  skip_if_no_sedona()
+  skip_if_not(sx_internal_has_s2_support(), "SedonaDB built without S2")
+  sx_internal_clear_s2_cache()
+  skip_if(
+    sx_internal_predicate_has_s2("touches", "ST_Touches"),
+    "SedonaDB supports touches with S2"
+  )
+  wake <- nc[nc$NAME == "Wake", ]
+
+  expect_message(
+    res <- sx_filter(nc, wake, "touches", output = "sf", verbosity = "info"),
+    "planar"
+  )
+  planar <- sx_filter(nc, wake, "touches", output = "sf", use_s2 = FALSE)
+  expect_setequal(res$NAME, planar$NAME)
+  expect_error(
+    sx_filter(nc, wake, "touches", use_s2 = TRUE),
+    "does not support"
+  )
 })

@@ -46,3 +46,22 @@ test_that("sx_filter: View input works", {
 
   sx_drop_view(nc_view)
 })
+
+test_that("sx_filter keeps each x feature once, including duplicates in x", {
+  skip_if_backend_unavailable("sedonadb")
+
+  # One row occurs twice in x, and every x feature matches several y features
+  x <- nc[c(1, 1, 2), ]
+  res <- sx_filter(x, nc, predicate = "intersects", output = "sf")
+  expect_equal(sort(res$NAME), sort(x$NAME))
+})
+
+test_that("sx_filter and sx_join stop when the CRS of x and y differ", {
+  skip_if_backend_unavailable("sedonadb")
+
+  nc_4326 <- sf::st_transform(nc, 4326)
+  for (use_s2 in c(TRUE, FALSE)) {
+    expect_error(sx_filter(nc, nc_4326, use_s2 = use_s2), "same CRS")
+    expect_error(sx_join(nc, nc_5070, use_s2 = use_s2), "same CRS")
+  }
+})

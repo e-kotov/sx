@@ -200,7 +200,7 @@ sx_duckdb_to_sedona <- function(
   if (!is.null(col_info)) {
     # DuckDB describe returns column_name, column_type, null, key, default, extra
     # Look for GEOMETRY type
-    geom_idx <- grep("GEOMETRY", col_info$column_type, ignore.case = TRUE)
+    geom_idx <- which(duckdb_is_geometry_type(col_info$column_type))
     if (length(geom_idx) > 0) {
       geom_col <- col_info$column_name[geom_idx[1]]
 

@@ -94,6 +94,38 @@ duckdb_spatial_load <- function(duckdb_conn, quiet = FALSE) {
   return(invisible(TRUE))
 }
 
+#' Always use x/y (longitude/latitude) coordinate order
+#'
+#' DuckDB 2.0 refuses to write a file with a CRS until this is set explicitly.
+#' Versions without the setting already use this order.
+#'
+#' @param duckdb_conn A DuckDB connection object
+#'
+#' @keywords internal
+#' @noRd
+duckdb_use_xy_order <- function(duckdb_conn) {
+  setting <- DBI::dbGetQuery(
+    duckdb_conn,
+    "SELECT name FROM duckdb_settings() WHERE name = 'geometry_always_xy'"
+  )
+  if (nrow(setting) > 0) {
+    DBI::dbExecute(duckdb_conn, "SET geometry_always_xy = true;")
+  }
+  invisible(TRUE)
+}
+
+#' Is a DuckDB column type a geometry?
+#'
+#' DuckDB 2.0 includes the CRS in the type, e.g. `GEOMETRY('EPSG:4326')`.
+#'
+#' @param col_type Character. Type names as returned by `DESCRIBE`.
+#'
+#' @keywords internal
+#' @noRd
+duckdb_is_geometry_type <- function(col_type) {
+  grepl("^GEOMETRY(\\(.*\\))?$", col_type)
+}
+
 #' Create a DuckDB connection with spatial extension
 #'
 #' @param dbdir String. Either `"tempdir"` or `"memory"`. Defaults to `"memory"`.
@@ -128,6 +160,7 @@ duckdb_create_conn <- function(
   # Checks and installs/loads spatial extension
   duckdb_spatial_install(duckdb_conn)
   duckdb_spatial_load(duckdb_conn)
+  duckdb_use_xy_order(duckdb_conn)
 
   # Configure resources if requested
   if (!is.null(threads)) {
@@ -192,6 +225,7 @@ duckdb_tmp_conn <- function(
     # Note: spatial extension needs to be loaded even for file-based
     duckdb_spatial_install(duckdb_conn)
     duckdb_spatial_load(duckdb_conn)
+    duckdb_use_xy_order(duckdb_conn)
 
     # Configure resources
     if (!is.null(threads)) {

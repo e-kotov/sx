@@ -455,6 +455,30 @@ sx_internal_execute <- function(sql) {
   sedonadb::sd_sql(sql)
 }
 
+#' Stop if two inputs have different coordinate reference systems
+#'
+#' SedonaDB cannot detect this itself once geometries are cast to geography,
+#' because the cast drops the CRS. The result would then be silently wrong.
+#'
+#' @param x_df,y_df sedonadb_dataframe objects, or NULL.
+#' @return NULL, invisibly.
+#' @noRd
+sx_internal_check_same_crs <- function(x_df, y_df) {
+  if (is.null(x_df) || is.null(y_df)) {
+    return(invisible(NULL))
+  }
+  x_crs <- sx_internal_crs(x_df)
+  y_crs <- sx_internal_crs(y_df)
+  if (is.na(x_crs) || is.na(y_crs) || x_crs == y_crs) {
+    return(invisible(NULL))
+  }
+  cli::cli_abort(c(
+    "{.arg x} and {.arg y} must have the same CRS.",
+    "x" = "{.arg x} uses {.val {x_crs$input}}, {.arg y} uses {.val {y_crs$input}}.",
+    "i" = "Use {.fun sx_transform} to transform one of them first."
+  ))
+}
+
 #' Build spatial predicate SQL fragment
 #'
 #' @param predicate Character. Predicate name (e.g., "intersects").
@@ -478,14 +502,26 @@ sx_internal_build_predicate <- function(
   y_df = NULL
 ) {
   predicate_sql_fun <- get_st_predicate(predicate)
+  sx_internal_check_same_crs(x_df, y_df)
 
   # Check if we should use S2 (geography) casting
-  # We use S2 if BOTH inputs are geographic and sf_use_s2() is TRUE
+  # We use S2 if the inputs are geographic and S2 is enabled (see sx_use_s2())
   use_s2 <- FALSE
   if (
     !is.null(x_df) && sx_internal_use_s2() && sx_internal_is_geographic(x_df)
   ) {
-    use_s2 <- TRUE
+    use_s2 <- sx_internal_predicate_has_s2(predicate, predicate_sql_fun)
+    if (!use_s2) {
+      if (isTRUE(getOption("sx_temp_use_s2"))) {
+        cli::cli_abort(c(
+          "SedonaDB does not support {.val {predicate}} with spherical geometry (S2).",
+          "i" = "Use {.code use_s2 = FALSE} for planar geometry, or project the data first."
+        ))
+      }
+      sx_inform(c(
+        "i" = "SedonaDB does not support {.val {predicate}} with spherical geometry (S2). Using planar geometry."
+      ))
+    }
   }
 
   # Build column references (with optional geography casting)
