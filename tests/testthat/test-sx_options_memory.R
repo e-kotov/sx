@@ -7,7 +7,7 @@ test_that("sx_options(memory_limit_gb) works correctly", {
   expect_equal(getOption("sx.memory_limit_gb"), 2)
   expect_equal(sx_options()$sx.memory_limit_gb, 2)
 
-  # 2. Visibility Check (Invisible to SHOW ALL)
+  # 2. The active context uses the limit
   # Initialize context
   sx_ctx()
 
@@ -15,8 +15,10 @@ test_that("sx_options(memory_limit_gb) works correctly", {
   sx_options(memory_limit_gb = 1)
 
   res <- sedonadb::sd_sql("SHOW ALL") |> sedonadb::sd_collect()
-  # It should NOT be there (based on current SedonaDB/DataFusion behavior)
-  expect_false(any(grepl("memory_limit", res$name)))
+  # Older versions of SedonaDB do not list the limit
+  limit <- res$value[res$name == "datafusion.runtime.memory_limit"]
+  skip_if(length(limit) == 0, "SedonaDB does not list the memory limit")
+  expect_identical(limit, "1G")
 })
 
 test_that("sx_options(memory_limit_gb) enforcements works empirically", {

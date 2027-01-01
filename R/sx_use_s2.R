@@ -124,6 +124,36 @@ sx_internal_has_s2_support <- function() {
   check_result
 }
 
+#' Check if SedonaDB supports a predicate for geography
+#'
+#' @description
+#' SedonaDB implements only some predicates for geography. The check runs a
+#' trivial query once per predicate and caches the answer.
+#'
+#' @param predicate Character. Predicate name (e.g., "intersects").
+#' @param sql_fun Character. SQL function name (e.g., "ST_Intersects").
+#' @return Logical.
+#' @noRd
+sx_internal_predicate_has_s2 <- function(predicate, sql_fun) {
+  key <- paste0("predicate_", predicate)
+  if (exists(key, envir = .s2_cache)) {
+    return(get(key, envir = .s2_cache))
+  }
+  geog <- "ST_GeogFromWKB(ST_AsBinary(ST_Point(0, 0)))"
+  distance <- if (predicate == "dwithin") ", 1" else ""
+  supported <- tryCatch(
+    {
+      sedonadb::sd_collect(sedonadb::sd_sql(
+        glue::glue("SELECT {sql_fun}({geog}, {geog}{distance}) AS test")
+      ))
+      TRUE
+    },
+    error = function(e) FALSE
+  )
+  assign(key, supported, envir = .s2_cache)
+  supported
+}
+
 #' Clear the S2 support cache
 #'
 #' @description
@@ -131,9 +161,7 @@ sx_internal_has_s2_support <- function() {
 #'
 #' @noRd
 sx_internal_clear_s2_cache <- function() {
-  if (exists("has_s2", envir = .s2_cache)) {
-    rm("has_s2", envir = .s2_cache)
-  }
+  rm(list = ls(.s2_cache), envir = .s2_cache)
   invisible(NULL)
 }
 

@@ -24,10 +24,20 @@ test_that("sx_filter behavior vs sf S2 settings", {
     sf::st_as_sf() |>
     sf::st_transform(sf::st_crs(nc))
 
-  expect_sx_consistency(
-    sx_result = sx_filter(nc, box, predicate = "intersects", output = "sf"),
-    ref_expr = quote(sf::st_filter(nc, box))
-  )
+  # Planar: must match sf without S2
+  planar <- sx_filter(nc, box, output = "sf", use_s2 = FALSE)
+  suppressMessages(sf::sf_use_s2(FALSE))
+  on.exit(suppressMessages(sf::sf_use_s2(TRUE)), add = TRUE)
+  sf_planar <- suppressMessages(sf::st_filter(nc, box))
+  expect_setequal(planar$NAME, sf_planar$NAME)
+
+  # Spherical: must match sf with S2
+  skip_if_not(sx_internal_has_s2_support(), "SedonaDB built without S2")
+  spherical <- sx_filter(nc, box, output = "sf", use_s2 = TRUE)
+  suppressMessages(sf::sf_use_s2(TRUE))
+  expect_setequal(spherical$NAME, sf::st_filter(nc, box)$NAME)
+  # The box edges are curved on the sphere, so this case tells the modes apart
+  expect_false(setequal(planar$NAME, spherical$NAME))
 })
 
 # =============================================================================

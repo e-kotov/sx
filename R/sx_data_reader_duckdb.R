@@ -142,8 +142,19 @@ duckdb_data_reader <- function() {
       },
       error = function(e) {
         msg <- e$message
-        if (grepl("not recognized", msg, ignore.case = TRUE)) {
-          gdal_msg <- "Format not recognized"
+        if (
+          grepl(
+            "not recognized|could not open GDAL dataset",
+            msg,
+            ignore.case = TRUE
+          )
+        ) {
+          is_local <- !grepl("^/vsi|://", path)
+          gdal_msg <- if (is_local && !file.exists(path)) {
+            "The file does not exist"
+          } else {
+            "Format not recognized"
+          }
           if (grepl("GDAL Error", msg)) {
             gdal_msg <- sub(".*(GDAL Error.*)", "\\1", msg)
           }
@@ -173,7 +184,7 @@ duckdb_data_reader <- function() {
         }
 
         # Geometry column: convert to WKB
-        if (col_type == "GEOMETRY") {
+        if (duckdb_is_geometry_type(col_type)) {
           geom_col_name <<- quoted_name # Capture geometry column name
           sprintf("ST_AsWKB(%s) AS %s", quoted_name, quoted_name)
         } else {
@@ -235,7 +246,7 @@ duckdb_data_reader <- function() {
             col_name <- columns$column_name[i]
             col_type <- columns$column_type[i]
             quoted_name <- sprintf('"%s"', col_name)
-            if (col_type == "GEOMETRY") {
+            if (duckdb_is_geometry_type(col_type)) {
               sprintf("ST_AsWKB(%s) AS %s", quoted_name, quoted_name)
             } else {
               quoted_name
@@ -264,7 +275,7 @@ duckdb_data_reader <- function() {
             col_name <- columns$column_name[i]
             col_type <- columns$column_type[i]
             quoted_name <- sprintf('"%s"', col_name)
-            if (col_type == "GEOMETRY") {
+            if (duckdb_is_geometry_type(col_type)) {
               sprintf("ST_AsWKB(%s) AS %s", quoted_name, quoted_name)
             } else {
               quoted_name

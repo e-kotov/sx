@@ -114,16 +114,43 @@ distinct.sedonadb_dataframe <- function(.data, ..., .keep_all = FALSE) {
 
   dots <- rlang::enquos(...)
   if (length(dots) == 0) {
-    sql <- glue::glue("SELECT DISTINCT * FROM {view_name}")
+    source_sql <- glue::glue("SELECT * FROM {view_name}")
   } else {
     cols <- paste(
       sx_translate_dots(..., .con = sx_translation_context()),
       collapse = ", "
     )
-    sql <- glue::glue("SELECT DISTINCT {cols} FROM {view_name}")
+    source_sql <- glue::glue("SELECT {cols} FROM {view_name}")
   }
 
-  sedonadb::sd_sql(sql)
+  # SedonaDB does not compare geometries, so compare their WKB instead
+  schema <- nanoarrow::as_nanoarrow_array_stream(
+    sedonadb::sd_sql(source_sql)
+  )$get_schema()
+  is_geom <- vapply(
+    schema$children,
+    function(field) {
+      isTRUE(grepl("geoarrow", field$metadata[["ARROW:extension:name"]]))
+    },
+    logical(1)
+  )
+  if (!any(is_geom)) {
+    return(sedonadb::sd_sql(
+      glue::glue("SELECT DISTINCT * FROM ({source_sql}) AS src")
+    ))
+  }
+
+  quoted <- paste0('"', names(schema$children), '"')
+  keys <- ifelse(is_geom, paste0("ST_AsBinary(", quoted, ")"), quoted)
+  select_list <- paste(quoted, collapse = ", ")
+  partition_by <- paste(keys, collapse = ", ")
+  sedonadb::sd_sql(glue::glue(
+    "SELECT {select_list} FROM (
+      SELECT *, ROW_NUMBER() OVER (PARTITION BY {partition_by}) AS sx_row_number
+      FROM ({source_sql}) AS src
+    ) AS numbered
+    WHERE sx_row_number = 1"
+  ))
 }
 
 #' @export

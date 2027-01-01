@@ -21,36 +21,16 @@ test_that("S2 logic works for pure sedonadb_dataframes", {
   # Ensure it IS a sedonadb_dataframe
   expect_s3_class(df, "sedonadb_dataframe")
 
-  # Setup S2
-  original_s2 <- suppressMessages(sf::sf_use_s2())
-  on.exit(suppressMessages(sf::sf_use_s2(original_s2)))
-  suppressMessages(sf::sf_use_s2(TRUE))
+  withr::local_options(sx_use_s2 = TRUE)
   sx_internal_clear_s2_cache()
-  # Mock S2 detection to TRUE so we can verify the logic executes
-  assign("has_s2", TRUE, envir = .s2_cache)
+  skip_if_not(sx_internal_has_s2_support(), "SedonaDB built without S2")
 
-  # Check logic
-
-  # It should detect it's geographic
+  # It should detect it's geographic and use geography in the SQL
   expect_true(sx_internal_is_geographic(df))
-
-  # It should trigger sx_internal_maybe_cast_geography
-  # We can check if it returns Geography type in the SQL expansion (mocked)
   result <- sx_internal_maybe_cast_geography(df, "geometry", "v1")
   expect_true(grepl("ST_GeogFromWKB", result))
 
-  # Test filtering explicitly with lazy input
-  # This uses the dataframe method of sx_filter (if dispatched) or just the internal logic
-  # sx_filter handles sedonadb_dataframe input by registering a view.
-
-  res_filtered <- sx_filter(df, df, predicate = "intersects")
-  # Does it error (not implemented) or work?
-  # We know ST_Intersects(Geo, Geo) fails in my environment test earlier because of missing implementation registration in the mock/test setup or actual lib.
-  # But the key is: did it TRY to use S2?
-  # If it failed with "Implementation for st_intersects([WkbView(Spherical...)" then it definitely TRIED to use S2.
-
-  expect_error(
-    sx_collect(res_filtered),
-    "spherical|Spherical" # distinct error message from Planar
-  )
+  # Every county intersects itself
+  res <- sx_collect(sx_filter(df, df, predicate = "intersects"))
+  expect_equal(nrow(res), nrow(nc))
 })

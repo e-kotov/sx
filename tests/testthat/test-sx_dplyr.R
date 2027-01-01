@@ -141,3 +141,17 @@ test_that("CRS is preserved (recovered) after mutate", {
   # Verify attribute is actually gone so we are testing the fallback
   expect_null(attr(nc_mutated, "sx_crs"))
 })
+
+test_that("distinct works with and without geometry", {
+  skip_if_no_sedona()
+
+  twice <- rbind(nc[1:3, ], nc[2:3, ])
+  src <- sx_as_view(twice, "nc_distinct_src", verbosity = "quiet")
+
+  all_cols <- sx_collect(distinct(src))
+  expect_s3_class(all_cols, "sf")
+  expect_named(all_cols, names(twice), ignore.order = TRUE)
+  expect_equal(sort(all_cols$NAME), sort(nc$NAME[1:3]))
+
+  expect_equal(nrow(collect(distinct(src, NAME))), 3)
+})

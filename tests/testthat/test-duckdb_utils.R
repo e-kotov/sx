@@ -86,3 +86,12 @@ test_that("duckdb_st_read_meta handles non-existent files gracefully", {
   expect_null(meta$wkt)
   expect_null(meta$geom_col)
 })
+
+test_that("duckdb_is_geometry_type recognises plain and CRS-qualified types", {
+  expect_identical(
+    duckdb_is_geometry_type(
+      c("GEOMETRY", "GEOMETRY('EPSG:4326')", "VARCHAR", "BLOB")
+    ),
+    c(TRUE, TRUE, FALSE, FALSE)
+  )
+})
