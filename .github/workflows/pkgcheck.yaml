@@ -25,4 +25,4 @@ jobs:
           echo 'options(repos = c(apache = "https://apache.r-universe.dev", CRAN = "https://cloud.r-project.org"))' >> .Rprofile
         shell: bash
 
-      - uses: ropensci-review-tools/pkgcheck-action@main
+      - uses: ropensci-review-tools/pkgcheck-action@c7b1a9a3f40843251bd01c9cf4190d26d1f060a3 # v1
